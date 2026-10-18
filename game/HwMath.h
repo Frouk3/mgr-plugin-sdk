@@ -22,7 +22,6 @@ namespace Hw
     inline void __cdecl MtxReflect(Hw::cMtx& dst, const Hw::cVec4& pos, const Hw::cVec3& nrm) { MAKE_CALL(shared::base + 0x9DCA80, void(__cdecl *)(Hw::cMtx&, const Hw::cVec4&, const Hw::cVec3&), dst, pos, nrm); }
     inline void __cdecl MtxReflect(Hw::cMtx& dst, const Hw::cVec3& pos, const Hw::cVec4& nrm) { MAKE_CALL(shared::base + 0x9DCA90, void(__cdecl *)(Hw::cMtx&, const Hw::cVec3&, const Hw::cVec4&), dst, pos, nrm); }
 
-
     inline void __cdecl MtxOrtho(Hw::cMtx& dst, float left, float right, float bottom, float top, float z_near, float z_far) { MAKE_CALL(shared::base + 0x9DCBB0, void(__cdecl *)(Hw::cMtx&, float, float, float, float, float, float), dst, left, right, bottom, top, z_near, z_far); }
     inline void __cdecl MtxPerspective(Hw::cMtx& dst, float width, float height, float z_near, float z_far) { MAKE_CALL(shared::base + 0x9DCC50, void(__cdecl *)(Hw::cMtx&, float, float, float, float), dst, width, height, z_near, z_far); }
     inline void __cdecl MtxPerspectiveFovy(Hw::cMtx& dst, float fovy, float aspect, float z_near, float z_far) { MAKE_CALL(shared::base + 0x9DCCC0, void(__cdecl *)(Hw::cMtx&, float, float, float, float), dst, fovy, aspect, z_near, z_far); }
@@ -32,4 +31,7 @@ namespace Hw
     inline void __cdecl MtxInitScale(Hw::cMtx& dst, const Hw::cVec4& scale) { MAKE_CALL(shared::base + 0x9DD140, void(__cdecl *)(Hw::cMtx&, const Hw::cVec4&), dst, scale); }
     inline void __cdecl MtxLookAt(Hw::cMtx &dst, const Hw::cVec3& trans, const Hw::cVec3& target, const Hw::cVec3& rot) { MAKE_CALL(shared::base + 0x9E01A0, void(__cdecl *)(Hw::cMtx&, const Hw::cVec3&, const Hw::cVec3&, const Hw::cVec3&), dst, trans, target, rot); }
     inline void __cdecl VecHalfAngle(Hw::cVec4& out, const Hw::cVec4& inA, const Hw::cVec4& inB) { MAKE_CALL(shared::base + 0x09DEEC0, void(__cdecl *)(Hw::cVec4&, const Hw::cVec4&, const Hw::cVec4&), out, inA, inB); }
+
+    inline void __cdecl VecProjection(Hw::cVec3& out, const Hw::cVec3& in, const Hw::cViewPort& viewPort, const Hw::cMtx& projMatrix, const Hw::cMtx& viewMatrix) { MAKE_CALL(shared::base + 0x9DF0F0, void(__cdecl *)(Hw::cVec3&, const Hw::cVec3&, const Hw::cViewPort&, const Hw::cMtx&, const Hw::cMtx&), out, in, viewPort, projMatrix, viewMatrix); }
+    inline void __cdecl VecProjection(Hw::cVec4& out, const Hw::cVec4& in, const Hw::cViewPort& viewPort, const Hw::cMtx& projMatrix, const Hw::cMtx& viewMatrix) { MAKE_CALL(shared::base + 0x9DF270, void(__cdecl *)(Hw::cVec4&, const Hw::cVec4&, const Hw::cViewPort&, const Hw::cMtx&, const Hw::cMtx&), out, in, viewPort, projMatrix, viewMatrix); } 
 }

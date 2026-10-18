@@ -23,8 +23,8 @@ public:
         {
             struct
             {            
-                unsigned short bUpdateMatRot : 1;   // 0x1
-                unsigned short bLocalMatOff : 1;       // 0x2
+                unsigned short bUpdateMatRot : 1;           // 0x1
+                unsigned short bLocalMatOff : 1;            // 0x2
                 unsigned short bWorldFixed : 1;             // 0x4
                 unsigned short bIgnoreLocalScale : 1;       // 0x8
                 unsigned short b05 : 1;                     // 0x10

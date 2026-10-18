@@ -16,7 +16,6 @@ struct NodeManager
         struct Node;
 
         Hw::cCriticalSection m_CritSect;
-        int field_1C;
         int field_20;
         int field_24;
         Hw::cHeapVariable *m_Allocator;
@@ -146,7 +145,6 @@ struct NodeManager
         int field_88;
         int field_8C;
         Hw::cCriticalSection field_90;
-        int field_AC;
         int field_B0;
         int field_B4;
         int field_B8;
@@ -9259,7 +9257,6 @@ struct NodeManager
     int field_87C;
     NodeInfo m_Info[10];
     Hw::cCriticalSection field_58A80;
-    int field_58A9C;
     int field_58AA0;
     int field_58AA4;
     NodeManager::NodeSystem field_58AA8;

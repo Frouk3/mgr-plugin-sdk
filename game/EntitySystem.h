@@ -25,12 +25,10 @@ struct EntitySystem
 	int field_10;
 	int m_bUseDebris;
 	Hw::cCriticalSection m_EntityListSection;
-	int field_34;
 	Hw::cFixedList<Entity *> m_EntityList;
 	int field_54;
 	Hw::cFactoryFixed<Entity, 32> m_EntityFactory;
 	Hw::cCriticalSection m_EntitySpawnSection;
-	int field_DC;
 	lib::AllocatedArray<Entity *> field_E0;
 	lib::AllocatedArray<Entity *> m_DatsuArray;
 	Hw::cCriticalSection field_110;
@@ -196,4 +194,4 @@ struct Entity::ConstructInfo
 	int field_10;
 };
 
-VALIDATE_SIZE(EntitySystem, 0x12C);
+VALIDATE_SIZE(EntitySystem, 0x130);

@@ -1,12 +1,13 @@
 #pragma once
 #include <Windows.h>
 #include <stdlib.h>
+#include <math.h>
 
 #pragma warning(disable : 26495)
 
-#define PI 3.14159265359f
-#define DEG_TO_RAD(x) (x * (PI / 180))
-#define RAD_TO_DEG(x) (x * (180 / PI))
+#define PI 3.14159265358979323846
+#define DEG_TO_RAD(x) ((x) * ((decltype(x))PI / (decltype(x))180.0))
+#define RAD_TO_DEG(x) ((x) * ((decltype(x))180.0 / (decltype(x))PI))
 #define VALIDATE_SIZE(struc, size) static_assert(sizeof(struc) == size, "Invalid structure size of " #struc)
 
 class shared

@@ -7,7 +7,6 @@ class BehaviorEmBase : public BehaviorAppBase
 {
 public:
     Hw::cCriticalSection field_A00;
-    int field_A1C;
     int field_A20;
     float field_A24;
     float field_A28;

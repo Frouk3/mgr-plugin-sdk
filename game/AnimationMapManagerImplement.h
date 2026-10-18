@@ -8,7 +8,6 @@ class AnimationMapManagerImplement : public AnimationMapManager
 public:
     Hw::cHeap *m_pHeap;
     Hw::cCriticalSection m_CriticalSection;
-    int field_24;
     lib::AllocatedArray<AnimationMapResource *> *m_pAnimationMapResourceArray;
     int field_2C;
 

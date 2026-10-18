@@ -6,6 +6,8 @@
 class cCameraGame : public cCameraApp
 {
 public:
+    // cCameraManager rather than cCameraGame?
+
     float field_6E0;
     void* m_pStates;
     int field_6E8;
@@ -183,10 +185,6 @@ public:
     // screenPos - Vector of screen position
     // screenPos.z - How far away it from the screen rect
     // screenPos.w - Distance between given worldPos position and camera position
-    BOOL worldToScreen(Hw::cVec4 &screenPos, const Hw::cVec4 &worldPos)
-    {
-        return MAKE_CALL(shared::base + 0x99FA80, BOOL(__thiscall *)(cCameraGame*, Hw::cVec4&, const Hw::cVec4&), this, screenPos, worldPos);
-    }
 
     void screenToWorld(Hw::cVec4& worldPos, const Hw::cVec4& screenPos)
     {
@@ -203,7 +201,7 @@ public:
         MAKE_CALL(shared::base + 0x9B8090, void(__thiscall *)(cCameraGame*), this);
     }
 
-    void setSmoothness(float smoothness)
+    void setInterTime(float smoothness)
     {
         MAKE_CALL(shared::base + 0x9A8810, void(__thiscall *)(cCameraGame*, float), this, smoothness);
     }

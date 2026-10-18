@@ -165,7 +165,6 @@ public:
     float field_BB8;
     int field_BBC;
     Hw::cCriticalSection field_BC0;
-    int field_BDC;
     Hw::cVec4 field_BE0;
     int field_BF0;
     int field_BF4;
@@ -213,8 +212,8 @@ public:
     int field_D74;
     int field_D78;
     int field_D7C;
-    D3DXMATRIX field_D80;
-    D3DXMATRIX field_DC0;
+    Hw::cMtx field_D80;
+    Hw::cMtx field_DC0;
     float field_E00;
     float field_E04;
     int m_ButtonSwitchLockOn;

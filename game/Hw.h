@@ -184,6 +184,15 @@ namespace Hw
 		HW_ALLOC_COMBINE = 0x3
 	};
 
+	enum SAMPLE_TYPE
+	{
+		SAMPLE_X2 = 0x2,
+		SAMPLE_X4 = 0x4,
+		SAMPLE_X8 = 0x8,
+		SAMPLE_NONE = 0x1
+	};
+
+
 	enum eTaskId : int
 	{
 		TASK_ID_INVALID = 0
@@ -242,6 +251,9 @@ namespace Hw
 
 	class cIndexBufferHeap;
 	class cRenderTargetInfo;
+
+	class cIndexBuffer;
+	class cVertexBuffer;
 
 	class cTexture;
 	class cTextureInstance;
@@ -338,8 +350,6 @@ namespace Hw
 		static inline cCriticalSection& m_TextureCriticalSection = *(cCriticalSection*)(shared::base + 0x1B20740);
 	};
 
-	class ResourceManager;
-
 	class Wwise
 	{
 	public:
@@ -409,11 +419,40 @@ namespace Hw
 	{
 	public:
 
+		static inline void AcquireOwner() { MAKE_CALL(shared::base + 0xB98B40, void(__cdecl *)()); }
+		static inline void ReleaseOwner() { MAKE_CALL(shared::base + 0xB98B50, void(__cdecl *)()); }
+
 		static inline D3DPRESENT_PARAMETERS*& m_pD3DParams = *(D3DPRESENT_PARAMETERS**)(shared::base + 0x1B205E4);
 		static inline D3DPRESENT_PARAMETERS& m_D3DFullscreenParams = *(D3DPRESENT_PARAMETERS*)(shared::base + 0x1B205E8);
 		static inline D3DPRESENT_PARAMETERS& m_D3DWindowParams = *(D3DPRESENT_PARAMETERS*)(shared::base + 0x1B20620);
 		static inline LPDIRECT3D9& m_pD3D = *(LPDIRECT3D9*)(shared::base + 0x1B206D8);
 		static inline LPDIRECT3DDEVICE9& m_pDevice = *(LPDIRECT3DDEVICE9*)(shared::base + 0x1B206D4);
+		static inline LPDIRECT3DSWAPCHAIN9& m_pSwapChain = *(LPDIRECT3DSWAPCHAIN9*)(shared::base + 0x1B206FC); // != nullptr if the second window is created, points to main window swap chain before creation of second swap chain
+		static inline LPDIRECT3DSWAPCHAIN9& m_pSecondSwapChain = *(LPDIRECT3DSWAPCHAIN9*)(shared::base + 0x1B20700); // != nullptr if the second window is created, actual pointer for the second window swap chain
+		static inline SAMPLE_TYPE& m_SampleType = *(SAMPLE_TYPE*)(shared::base + 0x1B20708);
+		static inline int& m_NeedResetDevice = *(int*)(shared::base + 0x1B2070C);
+		static inline int& m_DeviceLost = *(int*)(shared::base + 0x1B206F4);
+		static inline int& m_DeviceNotReset = *(int*)(shared::base + 0x1B206F8);
+	};
+
+	class GraphicSystem
+	{
+	public:
+		
+		static inline void Cleanup() { MAKE_CALL(shared::base + 0xBA6300, void(__cdecl *)()); }
+		static inline void ResetStream() { MAKE_CALL(shared::base + 0xB98FB0, void(__cdecl *)()); }
+
+		static inline cVertexShader*& m_pVertexShader = *(cVertexShader**)(shared::base + 0x1B126C4);
+		static inline cPixelShader*& m_pPixelShader = *(cPixelShader**)(shared::base + 0x1B126C0);
+		static inline cRenderTargetInfo& m_RenderTargetInfo = *(cRenderTargetInfo*)(shared::base + 0x14DA6D0);
+		static inline cViewPort& m_Viewport = *(cViewPort*)(shared::base + 0x1B20568);
+		static inline int& m_DisplayHeight = *(int*)(shared::base + 0x1B20580);
+		static inline int& m_DisplayWidth = *(int*)(shared::base + 0x1B20584);
+		static inline int& m_bUseShader = *(int*)(shared::base + 0x1B2058C);
+		static inline cShader*& m_pShader = *(cShader**)(shared::base + 0x1B20590);
+		static inline cIndexBuffer*& m_pIndexBuffer = *(cIndexBuffer**)(shared::base + 0x1B20594);
+		static inline int& m_bUpdateVertexFormat = *(int*)(shared::base + 0x1B20598);
+		static inline cVertexFormat *&m_pVertexFormat = *(cVertexFormat**)(shared::base + 0x1B2059C);
 	};
 
 	class OsWindow
@@ -443,11 +482,46 @@ namespace Hw
 	{
 	public:
 		static inline float GetHiSystemTime() { return MAKE_CALL(shared::base + 0x9F8C10, float(__cdecl*)()); }
+
+		static inline int &m_DisplayWidth = *(int*)(shared::base + 0x1B206DC);
+		static inline int &m_DisplayHeight = *(int*)(shared::base + 0x1B206E0);
 	};
 
 	inline RenderBufferHeapManager& g_RenderBufferManager = *(RenderBufferHeapManager*)(shared::base + 0x1ADD490);
 
 	inline cRand& g_Rand = *(cRand*)(shared::base + 0x19D0814);
+};
+
+template <typename tC>
+class Hw::cSingleton
+{
+private:
+	// static inline tC m_instance; // it doesn't work like this, but we can't do it either way
+	// static inline BOOL m_wasInitialized = FALSE; // C++11 versions create a guard near the static variable, so this member here is pointless
+public:
+	cSingleton() {}
+	// remove copy, move and assign copy operators
+
+	cSingleton(const cSingleton<tC>&) = delete;
+	cSingleton(cSingleton<tC>&&) = delete;
+	cSingleton<tC>& operator=(const cSingleton<tC>&) = delete;
+
+	static tC& GetInstance()
+	{
+		static tC instance;
+		return instance;
+	}
+};
+
+class Graphic : public Hw::GraphicSystem
+{
+public:
+
+	static inline void Cleanup() { MAKE_CALL(shared::base + 0x626BB0, void(__cdecl *)()); }
+	
+	static inline int& m_bUse30fps = *(int*)(shared::base + 0x1B206D0);
+	static inline int &m_SkipFrame = *(int*)(shared::base + 0x1B206EC);
+	static inline int& m_DrawStartTime = *(int*)(shared::base + 0x1B206F0);
 };
 
 class Hw::cSemaphore
@@ -468,7 +542,7 @@ class Hw::cCriticalSection
 private:
 	CRITICAL_SECTION m_CriticalSection;
 	BOOL m_IsStartuped;
-	// private: int pad1C; public: // +4 for alignment
+	private: int _pad1C; public: // +4 for alignment
 public:
 
 	cCriticalSection() { m_IsStartuped = FALSE; }
@@ -481,10 +555,10 @@ public:
 
 class Hw::cHeap
 {
+private: 
+	int _pad4;
 public:
-	int field_4;
 	Hw::cCriticalSection m_CriticalSection;
-	int field_24;
 	Hw::cHeap* m_pSubHeap;
 	Hw::cHeap* m_pParentHeap;
 	Hw::cHeap* m_pNext;
@@ -644,20 +718,21 @@ public:
 	void* m_pAlloc;
 	int m_BlockSize;
 	size_t m_HeapSize;
-	int m_BlockRest;
+	void* m_pFreeAlloc;
 	Hw::cHeapOneTime::cList* m_pFirstList, * m_pLastList;
 	int m_RestSize;
 
 	cHeapOneTime() { MAKE_CALL(shared::base + 0x9D3800, void(__thiscall*)(cHeapOneTime *), this); }
+	int create(size_t size, Hw::cHeap& rHeap, const char* name) { return MAKE_CALL(shared::base + 0x9D2CA0, int(__thiscall*)(cHeapOneTime *, size_t, Hw::cHeap&, const char*), this, size, rHeap, name); }
 };
 
-class Hw::cHeapGlobal : public Hw::cHeapVariableBase
+class Hw::cHeapGlobal : public Hw::cHeapVariableBase, public Hw::cSingleton<Hw::cHeapGlobal>
 {
 public:
 
 	cHeapGlobal() { MAKE_CALL(shared::base + 0x9D3F20, void(__thiscall*)(cHeapGlobal *), this); }
 
-	static inline cHeapGlobal* GetInstance() { return MAKE_CALL(shared::base + 0x61D830, cHeapGlobal*(__cdecl*)()); } // -> return Hw::cHeapGlobal::ms_Instance.GetInstance(); 
+	static inline cHeapGlobal* GetInstance() { return MAKE_CALL(shared::base + 0x61D830, cHeapGlobal*(__cdecl*)()); } // -> return Hw::cHeapGlobal::`instance'; 
 
 	BOOL create(size_t size, const char* target) // Got optimised away
 	{
@@ -1406,29 +1481,6 @@ public:
 	float getF1_1() { return getF32(-1.0f, 1.0f); }
 }; // class is complete(?, actually not sure)
 
-template <typename tC>
-class Hw::cSingleton
-{
-private:
-	// static inline tC m_instance; // it doesn't work like this, but we can't do it either way
-	// static inline BOOL m_wasInitialized = FALSE; // C++11 versions create a guard near the static variable, so this member here is pointless
-
-	cSingleton() {};
-public:
-
-	// remove copy, move and assign copy operators
-
-	cSingleton(const cSingleton<tC>&) = delete;
-	cSingleton(cSingleton<tC>&&) = delete;
-	cSingleton<tC>& operator=(const cSingleton<tC>&) = delete;
-
-	static tC& GetInstance()
-	{
-		static tC instance;
-		return instance;
-	}
-};
-
 class Hw::cDepthSurface
 {
 public:
@@ -1631,10 +1683,13 @@ class Hw::cMtx
 public:
 	union
 	{
-		float _11, _12, _13, _14,
-			_21, _22, _23, _24,
-			_31, _32, _33, _34,
-			_41, _42, _43, _44;
+		struct
+		{
+			float _11, _12, _13, _14;
+			float _21, _22, _23, _24;
+			float _31, _32, _33, _34;
+			float _41, _42, _43, _44;
+		};
 
 		float m[4][4];
 		Hw::cVec4 r[4];
@@ -1723,51 +1778,22 @@ public:
 		void* m_parameter;
 	};
 
-	cWork* m_pJobs;
-	int m_nJobCapacity;
-	int field_8;
+	enum eFlag : __int32
+	{
+		FLAG_STARTUP = 0x1,
+		FLAG_CLEANUP = 0x2
+	};
+
+
+	Hw::cJobManager::cWork *m_pWork;
+	int m_WorkNum;
+	unsigned int m_Flags; // ref: eFlag
 	int field_C;
 	int field_10;
-	int field_14;
-	int field_18;
-	int field_1C;
-	int field_20;
-	int field_24;
-	int field_28;
-	int field_2C;
-	int field_30;
-	int field_34;
-	int field_38;
-	int field_3C;
-	int field_40;
-	int field_44;
-	int field_48;
-	int field_4C;
-	int field_50;
-	int field_54;
-	int field_58;
-	int field_5C;
-	int field_60;
-	int field_64;
-	int field_68;
-	int field_6C;
-	int field_70;
-	int field_74;
-	int field_78;
-	int field_7C;
-	int field_80;
-	int field_84;
-	int field_88;
-	int field_8C;
-	int field_90;
-	int field_94;
-	int field_98;
-	int field_9C;
-	int field_A0;
-	int field_A4;
-	int field_A8;
-	int field_AC;
-	int field_B0;
+	int m_pJobToProcTable[19];
+	int m_pProcToJobTable[19];
+	int (__cdecl *m_pfnThreadInitCallback)();
+	void (__cdecl *m_pfnThreadExitCallback)(int);
 
 	cJobManager() { MAKE_CALL(shared::base + 0x9D6F30, void(__thiscall*)(cJobManager*), this); }
 	~cJobManager() { MAKE_CALL(shared::base + 0x9D8B60, void(__thiscall*)(cJobManager*), this); }
@@ -2112,6 +2138,7 @@ public:
 	void set(float nearZ, float farZ, float fovy) { MAKE_CALL(shared::base + 0x9E4D60, void(__thiscall*)(CameraProj*, float, float, float), this, nearZ, farZ, fovy); }
 	void updateProjMatrixPers() { MAKE_CALL(shared::base + 0x9E5AA0, void(__thiscall*)(CameraProj*), this); }
 	void setProjMatrix(const Hw::cMtx& mat, int __formal = 0 /* unused arg */) { MAKE_CALL(shared::base + 0x9E5B30, void(__thiscall*)(CameraProj*, const Hw::cMtx&, int), this, mat, __formal); }
+	BOOL getScreenPos(Hw::cVec4& out, const Hw::cVec4& in, const Hw::cMtx& viewMatrix, float FarZ) const { return MAKE_CALL(shared::base + 0x9E5B60, BOOL(__thiscall *)(const CameraProj *, Hw::cVec4&, const Hw::cVec4&, const Hw::cMtx&, float), this, out, in, viewMatrix, FarZ); }
 };
 
 VALIDATE_SIZE(Hw::CameraProj, 0xB0);

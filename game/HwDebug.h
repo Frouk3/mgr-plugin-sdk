@@ -31,8 +31,8 @@ namespace Hw
 
 	namespace DebugSystem
 	{
-		inline void __cdecl Report(const char* fmt, ...) { MAKE_JUMPINTOFUNC(0x9D5650); }
-		inline void __cdecl ReportError(const char* fmt, ...) { MAKE_JUMPINTOFUNC(0x9D56A0); }
+		inline void __declspec(naked) __cdecl Report(const char* fmt, ...) { MAKE_JUMPINTOFUNC(0x9D5650); }
+		inline void __declspec(naked) __cdecl ReportError(const char* fmt, ...) { MAKE_JUMPINTOFUNC(0x9D56A0); }
 	}
 
 	class cDebugLog;

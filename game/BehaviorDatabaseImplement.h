@@ -19,7 +19,6 @@ public:
     lib::StaticArray<BehaviorData *, 2048> *m_BehaviorData;
     int field_C;
     Hw::cCriticalSection field_10;
-    int field_2C;
 
     BehaviorDatabaseImplement()
     {

@@ -27,7 +27,7 @@ namespace FileRead
 		void copy(const cPathStr &rOther) { MAKE_CALL(shared::base + 0xA9C9C0, void(__thiscall *)(cPathStr *, const cPathStr &), this, rOther); }
 		void set(const char *pStr) { MAKE_CALL(shared::base + 0xA9C120, void(__thiscall *)(cPathStr *, const char *), this, pStr); }
 		int isEqual(const cPathStr &rOther) const { return MAKE_CALL(shared::base + 0xA9C170, int(__thiscall *)(const cPathStr *, const cPathStr &), this, rOther); }
-		const char *c_str() const { return MAKE_CALL(shared::base + 0xA9C1F0, const char *(__thiscall *)(const cPathStr *), this); } // wasn't even inlined lol
+		const char *c_str() const { return MAKE_CALL(shared::base + 0xA9C1F0, const char *(__thiscall *)(const cPathStr *), this); } // wasn't even inlined and not optimized away lol
 	}; // Class is complete
 
 
@@ -125,18 +125,22 @@ namespace FileRead
 	inline Manager& g_FileReadManager = *(Manager*)(shared::base + 0x19DA840);
 };
 
-class Hw::ResourceManager
+namespace Hw
 {
-public:
-	class cWork
+	class ResourceManager
 	{
 	public:
-		void *m_pResourceData;
-		unsigned int m_ResourceSize;
-		char m_pResourceName[FileRead::RESOURCE_NAME_MAX];
-	};
+		class cWork
+		{
+		public:
+			void *m_pResourceData;
+			unsigned int m_ResourceSize;
+			char m_pResourceName[FileRead::RESOURCE_NAME_MAX];
+		};
 
-	static inline int __cdecl registResource(void *pResourceData, unsigned int resource_size, const char *pResourceName) { return MAKE_CALL(shared::base + 0x9E4420, int(__cdecl *)(void *, unsigned int, const char *), pResourceData, resource_size, pResourceName); }
+		static inline int __cdecl SetData(void *pResourceData, unsigned int resource_size, const char *pResourceName) { return MAKE_CALL(shared::base + 0x9E4420, int(__cdecl *)(void *, unsigned int, const char *), pResourceData, resource_size, pResourceName); }
+		static inline int __cdecl Startup(size_t num) { return MAKE_CALL(shared::base + 0x9E43C0, int(__cdecl *)(size_t), num); }
+	};
 };
 
 inline Hw::cFactoryFixed<Hw::ResourceManager::cWork, 4> &g_ResourceWorkFactory = *(Hw::cFactoryFixed<Hw::ResourceManager::cWork, 4>*)(shared::base + 0x19D0818);

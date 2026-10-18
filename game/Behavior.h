@@ -1631,7 +1631,6 @@ public:
     int field_130;
     int field_134;
     Hw::cCriticalSection field_138;
-    int field_154;
     int field_158;
     int field_15C;
 };

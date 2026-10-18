@@ -1101,7 +1101,8 @@ public:
         UIDRAWLAYER_DRAWHIT = 0x9
     };
 
-    virtual ~cUIDrawBase() {};
+    virtual ~cUIDrawBase() {}
+
     Layer getLayer()
     {
         return MAKE_VCALL(2, Layer(__thiscall*)(cUIDrawBase*), this);
@@ -1404,10 +1405,10 @@ class cUIDrawString : public cUIDrawBase
 public:
     float field_4;
     float field_8;
-    int field_C;
-    int field_10;
-    int field_14;
-    float field_18;
+    int m_FontAlign;
+    int m_FontSize;
+    int m_FontType;
+    float m_FontSpacing;
     float field_1C;
     float field_20;
     int field_24;
@@ -1415,8 +1416,8 @@ public:
     float field_2C;
     float field_30;
     char m_string[32];
-    int field_54;
-    int field_58;
+    int m_StringLength;
+    int field_58; // dublicate of m_StringLength
     int field_5C;
     int field_60;
     int field_64;
@@ -2418,6 +2419,16 @@ public:
     int field_FF4;
     int field_FF8;
     int field_FFC;
+
+    cUIDrawString()
+    {
+		MAKE_CALL(shared::base + 0x8CF0D0, cUIDrawString * (__thiscall*)(cUIDrawString*), this);
+    }
+
+    void setString(const char *fmt, ...)
+    {
+        return MAKE_CALL(shared::base + 0x8B3CC0, void(__cdecl *)(cUIDrawString *, const char *, ...), this, fmt); // hopefully it'll jump into call
+    }
 };
 
 class cUIDrawMask : public cUIDrawBase
