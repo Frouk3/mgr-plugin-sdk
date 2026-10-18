@@ -2,7 +2,7 @@
 #include <shared.h>
 
 class cObject;
-class cProp;
+struct cProp;
 
 struct cRtti
 {

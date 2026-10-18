@@ -486,7 +486,6 @@ class EspListThread : public cEspList
 {
 public:
     Hw::cCriticalSection m_CriticalSection;
-    int field_3C;
     int field_40;
     int field_44;
     int field_48;
@@ -3901,7 +3900,6 @@ struct cSceneEspManager
     int field_1EF8;
     int field_1EFC;
     Hw::cCriticalSection m_CriticalSection;
-    int field_1F1C;
     int field_1F20;
     int field_1F24;
     int field_1F28;

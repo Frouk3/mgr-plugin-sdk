@@ -18,8 +18,7 @@ public:
     };
 
     Hw::cHeapVariable *m_Allocator;
-    Hw::cCriticalSection field_8;
-    int field_24;
+    Hw::cCriticalSection m_CriticalSection;
     lib::AllocatedArray<Unit *> *m_UnitArray;
     int field_2C;
 

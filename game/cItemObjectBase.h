@@ -34,7 +34,6 @@ public:
     int field_8D8;
     int field_8DC;
     Hw::cCriticalSection field_8E0;
-    int field_8FC;
     int field_900;
     int field_904;
     int field_908;

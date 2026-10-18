@@ -5,9 +5,8 @@
 class DebrisExplodeParameterManagerImplement : public DebrisExplodeParameterManager
 {
 public:
-	Hw::cHeapVariable* m_Allocator;
-	Hw::cCriticalSection m_ResourceSection;
-	int field_24;
+	Hw::cHeapVariable* m_pHeap;
+	Hw::cCriticalSection m_CriticalSection;
 	lib::AllocatedArray<struct DebrisExplodeParameterResource*>* m_explodeParameterResources;
 	int field_2C;
 };

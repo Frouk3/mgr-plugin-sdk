@@ -8,8 +8,7 @@ class CollisionIDAllocatorImplement : public CollisionIDAllocator
 {
 public:
     Hw::cHeapVariable *m_Allocator;
-    Hw::cCriticalSection field_8;
-    int field_24;
+    Hw::cCriticalSection m_CriticalSection;
     int field_28;
     lib::StaticArray<unsigned int, 1024> *m_IDs;
 };

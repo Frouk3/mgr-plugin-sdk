@@ -20,8 +20,7 @@ public:
     Hw::cHeapFixed m_FixedHeap;
     lib::AllocatedArray<Work*> *m_RigidBodyWorks;
     int field_6C;
-    Hw::cCriticalSection field_70;
-    int field_94;
+    Hw::cCriticalSection m_CriticalSection;
 };
 
 inline RigidBodyManagerImplement *& g_RigidBodyManager = *(RigidBodyManagerImplement**)(shared::base + 0x1735F9C);

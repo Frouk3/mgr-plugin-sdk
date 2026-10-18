@@ -98,4 +98,4 @@ VALIDATE_SIZE(cCameraShake, 0xC);
 VALIDATE_SIZE(cCameraShakeOld, 0x2C);
 VALIDATE_SIZE(cCameraShakeAxis, 0x44);
 VALIDATE_SIZE(cCameraShakeManager, 0x24);
-VALIDATE_SIZE(cCameraShakeAllocator, 0x484);
+VALIDATE_SIZE(cCameraShakeAllocator, 0x488);

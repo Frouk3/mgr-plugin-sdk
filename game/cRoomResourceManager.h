@@ -358,7 +358,6 @@ struct cRoomResourceManager
     float field_57C;
     Hw::cFcol field_580;
     Hw::cCriticalSection field_590;
-    int field_5AC;
     int field_5B0;
     int field_5B4;
     int field_5B8;

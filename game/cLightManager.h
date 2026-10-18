@@ -606,7 +606,6 @@ public:
     float field_5BFA0;
     int field_5BFA4;
     Hw::cCriticalSection m_CriticalSection;
-    int field_5BFC4;
     int field_5BFC8;
     int field_5BFCC;
     int field_5BFD0;

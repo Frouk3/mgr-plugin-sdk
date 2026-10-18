@@ -16,8 +16,7 @@ class BattleParameterManagerImplement : public BattleParameterManager
 {
 public:
     Hw::cHeapVariable *m_pHeap;
-    Hw::cCriticalSection field_8;
-    int field_24;
+    Hw::cCriticalSection m_CriticalSection;
     lib::AllocatedArray<BattleParameterResource *> *m_pBattleParameterResources;
     int field_2C;
 };
