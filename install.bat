@@ -1,5 +1,6 @@
 @echo off
-echo BEFORE RUNNING THIS SCRIPT, MAKE SURE YOU MOVE THE PLUGIN SDK FOLDER IN FOLDER THAT YOU WON'T DELETE
+echo Installer for MGR Plugin SDK
+echo Make sure you have moved the Plugin SDK folder to a location that would be kept permanently, and will not be moved nor deleted.
 pause
 
 cls
@@ -10,11 +11,17 @@ for /f "delims=" %%i in ('powershell -command "(New-Object -ComObject Shell.Appl
 
 if not defined gameDir (
     echo No directory selected. Exiting installer.
+    echo Ignoring game directory selection, will set only the Plugin SDK path.
+	setx MGR_PLUGIN_SDK "%CD%\\" 
+	pause >nul
     exit /b
 )
 
 if not exist "%gameDir%" (
     echo Invalid game directory. Exiting installer.
+    echo Ignoring invalid game directory, will set only the Plugin SDK path.
+	setx MGR_PLUGIN_SDK "%CD%\\"
+	pause >nul
     exit /b
 )
 cls

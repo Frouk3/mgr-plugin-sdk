@@ -18,7 +18,6 @@ public:
     lib::AllocatedArray<Entity*> *m_DebrisEntities;
     Hw::cFixedVector<DebrisHandle> m_DebrisHandles;
     Hw::cCriticalSection field_20;
-    int field_3C;
 };
 
 inline DebrisManagerImplement *&g_DebrisMan = *(DebrisManagerImplement**)(shared::base + 0x17EA18C);

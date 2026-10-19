@@ -25,13 +25,12 @@ namespace lib
         class SharedCoreImplBase
         {
         public:
-            int field_4;
-            int field_8;
-            // ^^ these two represent reference count, but for what exactly?
+            int m_AllocatorRef;
+            int m_CoreRef;
 
             SharedCoreImplBase() { MAKE_CALL(shared::base + 0x1310, void(__thiscall *)(SharedCoreImplBase *), this); }
 
-            virtual ~SharedCoreImplBase() {};
+            virtual ~SharedCoreImplBase() {}
             virtual void destroyAllocator() = 0;
             virtual void shutdown() = 0;
         };
@@ -54,16 +53,18 @@ namespace lib
                 
             }
 
-            virtual void destroyAllocator()
+            virtual void destroyAllocator() override
             {
-                operator delete(m_AllocatorProxy, (Hw::cHeap*)m_Allocator);
-                m_AllocatorProxy = nullptr;
+                if (m_AllocatorProxy)
+                {
+                    operator delete(m_AllocatorProxy, (Hw::cHeap*)m_Allocator);
+                    m_AllocatorProxy = nullptr;
+                }
             }
 
-            virtual void shutdown()
+            virtual void shutdown() override
             {
-                operator delete(this, (Hw::cHeap*)m_Allocator); // Oh no
-                // I wonder how Platinum Games just made this mistake, original code also replicates this
+                operator delete(this, (Hw::cHeap*)m_Allocator); // Superweird
             }
         };
 
@@ -85,64 +86,102 @@ namespace lib
                 virtual void free(void* block) = 0;
             };
 
-            template <typename allocator = Hw::cHeap*>
+            template <typename allocator = sys::AllocatorByHeap>
             class CoreT : public Core
             {
             public:
                 allocator m_Allocator;
 
-                CoreT(allocator* Allocator) : Core()
+                CoreT(const allocator& Allocator) : Core(), m_Allocator(Allocator)
                 {
-                    this->m_Allocator = *Allocator;
                 }
 
                 virtual void* allocate(size_t size)
                 {
-                    return this->m_Allocator->alloc(size, 32, Hw::HW_ALLOC_VIRTUAL, 0);
+                    return this->m_Allocator.alloc(size);
                 }
 
                 virtual void free(void* block)
                 {
-                    operator delete(block, (Hw::cHeap*)m_Allocator);
+                    m_Allocator.free(block);
                 }
             };
         };
 
-        template <typename deallocator = Hw::cHeap*>
+        template <typename deallocator = sys::AllocatorByHeap>
         struct DeleterByAllocator
         {
             deallocator m_Deallocator;
 
-            DeleterByAllocator(deallocator* deallocator) : m_Deallocator(*deallocator)
+            DeleterByAllocator(const deallocator& deallocator) : m_Deallocator(deallocator)
             {
 
             }
 
-            DeleterByAllocator() : m_Deallocator(nullptr)
-			{
+            DeleterByAllocator() : m_Deallocator(deallocator(nullptr))
+            {
 
-			}
+            }
         };
 
-        template <typename allocator = Hw::cHeap*>
+        template <typename allocator = sys::AllocatorByHeap>
         struct AllocatorHelper
         {
             lib::helper::AllocatorProxy::CoreT<allocator>* m_Allocator;
             lib::detail::SharedCoreImpl<lib::helper::AllocatorProxy::CoreT<allocator>, DeleterByAllocator<allocator>, allocator> *m_Core;
+
+            using ProxyT = lib::helper::AllocatorProxy::CoreT<allocator>;
+            using CoreImplT = lib::detail::SharedCoreImpl<ProxyT, DeleterByAllocator<allocator>, allocator>;
 
             AllocatorHelper(allocator* pAllocator) : m_Allocator(nullptr), m_Core(nullptr)
 			{
 
 			}
 
+            // Creates the proxy and the shared core on the heap of the allocator; returns whether this helper holds a proxy
+            bool create(Hw::cHeap* pHeap)
+            {
+                ProxyT* proxy = nullptr;
+                CoreImplT* core = nullptr;
+
+                if (pHeap)
+                {
+                    if (void* mem = pHeap->alloc(sizeof(ProxyT), 0x20, Hw::HW_ALLOC_VIRTUAL, 0))
+                        proxy = new (mem) ProxyT(allocator(pHeap));
+                }
+
+                if (proxy && pHeap)
+                {
+                    if (void* mem = pHeap->alloc(sizeof(CoreImplT), 0x20, Hw::HW_ALLOC_VIRTUAL, 0))
+                        core = new (mem) CoreImplT(proxy, DeleterByAllocator<allocator>(allocator(pHeap)), allocator(pHeap));
+                }
+
+                AllocatorHelper temp;
+                temp.m_Allocator = proxy;
+                temp.m_Core = core;
+                *this = temp;
+
+                temp.releaseCore();
+                return this->m_Allocator != nullptr;
+            }
+
             bool create(allocator& pAllocator)
             {
-                return ReturnCallMethod<bool, 0x20E0, AllocatorHelper<allocator>*, allocator&>(this, pAllocator); // A bit too complex to recreate
+                return create(pAllocator.getHeap());
             }
 
             AllocatorHelper<allocator>& operator=(const AllocatorHelper<allocator>& other)
             {
-                CallMethod<0x1F90, AllocatorHelper<allocator>*, const AllocatorHelper<allocator>&>(this, other);
+                if (this == &other)
+                    return *this;
+
+                releaseCore();
+
+                this->m_Allocator = other.m_Allocator;
+                this->m_Core = other.m_Core;
+                if (this->m_Core)
+                    InterlockedIncrement((volatile LONG*)&this->m_Core->m_AllocatorRef);
+
                 return *this;
             }
 
@@ -154,12 +193,26 @@ namespace lib
 
             void cleanup()
             {
-                if (this->m_Core && !InterlockedDecrement((LONG*)&this->m_Core->field_4))
-                {
-                    this->m_Core->destroyAllocator();
-                    if (!InterlockedDecrement((LONG*)&this->m_Core->field_8))
-                        this->m_Core->shutdown();
-                }
+                releaseCore();
+            }
+
+        private:
+            // Drops this helper's reference; the last allocator ref destroys the proxy, the last core ref frees the core itself
+            void releaseCore()
+            {
+                CoreImplT* core = this->m_Core;
+                this->m_Core = nullptr;
+                this->m_Allocator = nullptr;
+
+                if (!core)
+                    return;
+
+                if (InterlockedDecrement((volatile LONG*)&core->m_AllocatorRef))
+                    return;
+
+                core->destroyAllocator();
+                if (!InterlockedDecrement((volatile LONG*)&core->m_CoreRef))
+                    core->shutdown();
             }
         };
     }
@@ -636,7 +689,7 @@ public:
     {
         if (this->m_pArray)
         {
-			delete[] this->m_pArray;
+			operator delete[](this->m_pArray, m_Allocator);
             this->m_pArray = nullptr;
         }
 

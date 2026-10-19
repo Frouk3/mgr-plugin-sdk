@@ -96,6 +96,7 @@
 #include <AnimationMapManager.h>
 #include <AnimationMapManagerImplement.h>
 #include <AnimFlagObj.h>
+#include <AnmParam.h>
 #include <ArmoredCarObj.h>
 #include <ArmThrowObj.h>
 #include <Ba0012.h>
@@ -371,7 +372,6 @@
 #include <cScrObj.h>
 #include <cSentryGunSite.h>
 #include <cShaderDataManager.h>
-#include <cShadowParam.h>
 #include <cSlashFinishLine.h>
 #include <cSlowRateManager.h>
 #include <cSlowRateUnit.h>
@@ -541,6 +541,7 @@
 #include <It0510.h>
 #include <KamaitatiObj.h>
 #include <lib.h>
+#include <Mem.h>
 #include <ModelSystem.h>
 #include <MonQteObj.h>
 #include <MonThrowObj.h>
@@ -621,4 +622,3 @@
 #include <Wp030a.h>
 #include <WpBaseDLC.h>
 #include <ZangekiModeExitSlot.h>
-#include <SafeHook.h>

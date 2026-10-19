@@ -2335,10 +2335,16 @@ VALIDATE_SIZE(Hw::cShader, 0x28);
 class Hw::cVertexFormat
 {
 public:
-	IDirect3DVertexDeclaration9* m_VertexDeclaration;
+	IDirect3DVertexDeclaration9* m_pVertexDeclaration;
 	int m_UsageFlags;
 
-	virtual void dummyVM() {};
+	virtual int startup() { return 0; }
+	virtual ~cVertexFormat() {}
+
+	int setVertexDeclaration(const D3DVERTEXELEMENT9* pVertexElements)
+	{
+		return MAKE_CALL(shared::base + 0xB9F050, int(__thiscall *)(cVertexFormat*, const D3DVERTEXELEMENT9*), this, pVertexElements);
+	}
 };
 
 class Hw::cUv

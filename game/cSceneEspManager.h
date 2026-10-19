@@ -4242,5 +4242,5 @@ class EspWorkParentMeshControlWtr : public EspWorkParentMeshControlBase{};
 
 class EspWorkShellPolygon : public cEsp{};
 
-VALIDATE_SIZE(EspReadWriteLock, 0x24);
+VALIDATE_SIZE(EspReadWriteLock, 0x28);
 VALIDATE_SIZE(cEspBase, 0x4E0);
