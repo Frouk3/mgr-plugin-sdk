@@ -114,11 +114,15 @@ namespace Hw
 	class cFcol;
 
 	class cCriticalSection;
+	class cSectionLock;
+
 	class cSemaphore;
 	class cRand;
 
 	template <typename tC>
 	class cSingleton;
+
+	class Structure;
 
 	enum ANISOTROPY_LEVEL
 	{
@@ -205,6 +209,14 @@ namespace Hw
 		CULL_CCW = 0x6,
 		CULL_DEFAULT = 0x6,
 		CULL_DEFAULT_REV = 0x2
+	};
+
+	enum ZBUFF_MODE : int
+	{
+		ZBUFF_FALSE = 0,
+		ZBUFF_TRUE = 1,
+
+		ZBUFF_DEFAULT = 1
 	};
 
 	enum eThreadId
@@ -300,6 +312,14 @@ namespace Hw
 	class cUv;
 
 	// etc.
+
+	template<typename tType, unsigned tInvalidValue>
+	class HandledWork;
+
+	template<typename tType>
+	class HandleManage;
+
+	class cHierarchyNode;
 
 	class cTimeUnit;
 
@@ -412,7 +432,7 @@ namespace Hw
 		static inline BOOL startupThread(cWork* pThread, unsigned int stackSize, int a3, const char* threadName, int priority) { return MAKE_CALL(shared::base + 0x9D7DB0, BOOL(__cdecl*)(cWork*, unsigned int, int, const char*, int), pThread, stackSize, a3, threadName, priority); }
 		static inline BOOL createThread(void(__cdecl* pfnThreadFunction)(void*), void* pParameter, unsigned int stackSize, int a4, const char* threadName, int priority) { return MAKE_CALL(shared::base + 0x9D82C0, BOOL(__cdecl*)(void(__cdecl*)(void*), void*, unsigned int, int, const char*, int), pfnThreadFunction, pParameter, stackSize, a4, threadName, priority); }
 		// Should be always called at the end of the thread function
-		static inline void Exit() { MAKE_CALL(shared::base + 0x9D7C70, void(__cdecl *)(), ); }
+		static inline void Exit() { MAKE_CALL(shared::base + 0x9D7C70, void(__cdecl *)()); }
 	};
 
 	class GraphicDevice
@@ -439,9 +459,26 @@ namespace Hw
 	{
 	public:
 		
+		static inline Hw::CULL_MODE GetCullMode() { return MAKE_CALL(shared::base + 0x61F1A0, Hw::CULL_MODE(__cdecl *)()); }
+		static inline Hw::ZBUFF_MODE GetZEnable() { return MAKE_CALL(shared::base + 0x61F1B0, Hw::ZBUFF_MODE(__cdecl *)()); }
+		static inline int GetZWriteEnable() { return MAKE_CALL(shared::base + 0x61F1C0, int(__cdecl *)()); }
+		static inline Hw::BLEND_ELEM GetBlendElemSrc() { return MAKE_CALL(shared::base + 0x61F1F0, Hw::BLEND_ELEM(__cdecl *)()); }
+		static inline int IsUseFullscreen() { return MAKE_CALL(shared::base + 0x9F8520, int(__cdecl *)()); }
+		static inline void SetDisplaySize(int X, int Y) { MAKE_CALL(shared::base + 0xB98A50, void(__cdecl *)(int, int), X, Y); }
+		static inline int GetBufferWidth() { return MAKE_CALL(shared::base + 0xB98A70, int(__cdecl *)()); }
+		static inline int GetBufferHeight() { return MAKE_CALL(shared::base + 0xB98A80, int(__cdecl *)()); }
 		static inline void Cleanup() { MAKE_CALL(shared::base + 0xBA6300, void(__cdecl *)()); }
 		static inline void ResetStream() { MAKE_CALL(shared::base + 0xB98FB0, void(__cdecl *)()); }
+		static inline void SetDepthStencilSurface(cDepthSurface* pDepthStencilSurface) { MAKE_CALL(shared::base + 0xB98CE0, void(__cdecl *)(cDepthSurface*), pDepthStencilSurface); }
 
+		static inline Hw::CULL_MODE& s_CullMode = *(Hw::CULL_MODE*)(shared::base + 0x14DA63C);
+		static inline Hw::ZBUFF_MODE& s_bZEnable = *(Hw::ZBUFF_MODE*)(shared::base + 0x14DA644);
+		static inline int& s_bZWriteEnable = *(int*)(shared::base + 0x14DA648);
+		static inline Hw::COMP_MODE &s_ZFuncMode = *(Hw::COMP_MODE*)(shared::base + 0x14DA64C);
+		static inline int& s_bAlphaWriteEnable = *(int*)(shared::base + 0x14DA65C);
+		static inline Hw::BLEND_ELEM &s_BlendElemSrc = *(Hw::BLEND_ELEM*)(shared::base + 0x14DA670);
+		static inline Hw::BLEND_ELEM &s_BlendElemDst = *(Hw::BLEND_ELEM*)(shared::base + 0x14DA674);
+		static inline Hw::BLENDOP_MODE &s_BlendElemOp = *(Hw::BLENDOP_MODE*)(shared::base + 0x14DA678);
 		static inline cVertexShader*& m_pVertexShader = *(cVertexShader**)(shared::base + 0x1B126C4);
 		static inline cPixelShader*& m_pPixelShader = *(cPixelShader**)(shared::base + 0x1B126C0);
 		static inline cRenderTargetInfo& m_RenderTargetInfo = *(cRenderTargetInfo*)(shared::base + 0x14DA6D0);
@@ -453,6 +490,7 @@ namespace Hw
 		static inline cIndexBuffer*& m_pIndexBuffer = *(cIndexBuffer**)(shared::base + 0x1B20594);
 		static inline int& m_bUpdateVertexFormat = *(int*)(shared::base + 0x1B20598);
 		static inline cVertexFormat *&m_pVertexFormat = *(cVertexFormat**)(shared::base + 0x1B2059C);
+		static inline cDepthSurface*& m_pDepthStencilSurface = *(cDepthSurface**)(shared::base + 0x1B20564);
 	};
 
 	class OsWindow
@@ -492,6 +530,80 @@ namespace Hw
 	inline cRand& g_Rand = *(cRand*)(shared::base + 0x19D0814);
 };
 
+class Hw::Structure
+{
+public:
+	template <typename tClass>
+	class Tree
+	{
+	public:
+		tClass *m_pParent;
+		tClass *m_pFirstChild;
+		tClass *m_pLastChild;
+		tClass *m_pPrev;
+		tClass *m_pNext;
+
+		Tree() : m_pParent(nullptr), m_pFirstChild(nullptr), m_pLastChild(nullptr), m_pPrev(nullptr), m_pNext(nullptr) {}
+	public:
+		int chainNode(tClass *pNode)
+		{
+			if (m_pPrev || m_pNext)
+			{
+				MAKE_CALL(shared::base + 0x9D5650, void(__cdecl*)(const char*, ...), "Structure::Tree<tClass>::chainNode() : Node is already linked.");
+				return 0;
+			}
+
+			m_pNext = pNode;
+			m_pPrev = pNode->m_pPrev;
+			if (tClass *prev = m_pPrev) // != nullptr
+				prev->m_pNext = this;
+
+			pNode->m_pPrev = this;
+			return 1;
+		}
+
+		int insertChildNode(tClass *pChildNode, tClass *pTargetSibling = nullptr)
+		{
+			if (pChildNode->m_pParent)
+			{
+				MAKE_CALL(shared::base + 0x9D5650, void(__cdecl*)(const char*, ...), "Structure::Tree<tClass>::insertChildNode() : Duplicate registration.");
+				return 0;
+			}
+
+			if (pTargetSibling && pTargetSibling->m_pParent != this)
+			{
+				MAKE_CALL(shared::base + 0x9D5650, void(__cdecl*)(const char*, ...), "Structure::Tree<tClass>::insertChildNode() : Target sibling is not a child of this node.");
+				return 0;
+			}
+
+			if (m_pFirstChild == pTargetSibling)
+				m_pFirstChild = pChildNode;
+
+			if (pTargetSibling)
+			{
+				if (!pChildNode->chainNode(pTargetSibling))
+					return 0;
+
+				pChildNode->m_pParent = this;
+				return 1;
+			}
+			else
+			{
+				while (tClass *tail = m_pLastChild) // != nullptr
+				{
+					tail->m_pNext = pChildNode;
+					pChildNode->m_pPrev = tail;
+				}
+
+				m_pLastChild = pChildNode;
+				pChildNode->m_pParent = this;
+
+				return 1;
+			}
+		}
+	};
+};
+
 template <typename tC>
 class Hw::cSingleton
 {
@@ -511,17 +623,6 @@ public:
 		static tC instance;
 		return instance;
 	}
-};
-
-class Graphic : public Hw::GraphicSystem
-{
-public:
-
-	static inline void Cleanup() { MAKE_CALL(shared::base + 0x626BB0, void(__cdecl *)()); }
-	
-	static inline int& m_bUse30fps = *(int*)(shared::base + 0x1B206D0);
-	static inline int &m_SkipFrame = *(int*)(shared::base + 0x1B206EC);
-	static inline int& m_DrawStartTime = *(int*)(shared::base + 0x1B206F0);
 };
 
 class Hw::cSemaphore
@@ -552,6 +653,15 @@ public:
 	void leave() { MAKE_CALL(shared::base + 0xA6D0, void(__thiscall*)(cCriticalSection*), this); }
 	int isValid() const { return m_IsStartuped; }
 };
+
+class Hw::cSectionLock
+{
+private:
+	cCriticalSection* m_pCriticalSection;
+public:
+	cSectionLock(cCriticalSection* pCriticalSection) : m_pCriticalSection(pCriticalSection) { m_pCriticalSection->enter(); }
+	~cSectionLock() { m_pCriticalSection->leave(); }
+}; // code actually does leave some traces that are very similar to a scoped lock
 
 class Hw::cHeap
 {
@@ -589,6 +699,8 @@ public:
 	void* alloc(unsigned int size, int align = 32, HW_ALLOC_MODE allocMode = HW_ALLOC_MODE::HW_ALLOC_VIRTUAL, int a3 = 0) { return MAKE_CALL(shared::base + 0x9D29B0, void*(__thiscall*)(cHeap *, unsigned int, int, HW_ALLOC_MODE, int), this, size, align, allocMode, a3); }
 	void setSubHeap(Hw::cHeap& rHeap) { MAKE_CALL(shared::base + 0x9D2930, void(__thiscall*)(cHeap *, Hw::cHeap&), this, rHeap); }
 	void unsetSubHeap() { MAKE_CALL(shared::base + 0x9D2940, void(__thiscall*)(cHeap *), this); }
+
+	void deallocArray(void *block, size_t size) { MAKE_CALL(shared::base + 0x9D3D90, void(__thiscall*)(cHeap *, void*, size_t), this, block, size); } 
 
 	static inline void free(void* block) { MAKE_CALL(shared::base + 0x9D4920, void(__cdecl*)(void*), block); }
 };
@@ -1829,12 +1941,12 @@ class Hw::cTaskManager
 public:
 	class cWork;
 
-	int m_nWorkNum;
+	int m_WorkNum;
 	cWork* m_pWorkBuff;
 	cWork* m_pActiveWorkList;
 	cWork* m_pUnusingWorkList;
 	cWork* m_pCurrentWork;
-	int m_nRotateTaskId;
+	int m_RotateTaskId;
 	cTaskManager* m_pPrevTaskManager;
 
 	cTaskManager()
@@ -1927,11 +2039,11 @@ public:
 	void(__cdecl* m_pFunc)(void*);
 	void* m_pParam;
 	eTaskId m_TaskId;
-	int m_nTaskPrio;
+	int m_TaskPrio;
 	const char* m_TaskName;
 	eStatus m_Status;
-	int m_nSleepCount;
-	int m_nTaskStackSize;
+	int m_SleepCount;
+	int m_TaskStackSize;
 	cSemaphore m_SyncTaskStart;
 	cSemaphore m_SyncTaskStop;
 	cWork* m_pPrev;
@@ -2195,6 +2307,219 @@ public:
 
 VALIDATE_SIZE(Hw::cCameraBase, 0x150);
 
+template <typename tType, unsigned tInvalidValue>
+class Hw::HandledWork
+{
+public:
+	tType m_HandleValue;
+
+	HandledWork()
+	{
+		m_HandleValue = NULL;
+	}
+
+	~HandledWork()
+	{
+		m_HandleValue = NULL;
+	}
+
+	bool isValid() const { return m_HandleValue != tInvalidValue; }
+};
+
+template <typename tType>
+class Hw::HandleManage
+{
+public:
+	struct HandleHolder
+	{
+		HandledWork<int, -1> m_Handle;
+		tType *m_Entity;
+	};
+	
+	int m_Capacity;
+	int m_Size;
+	unsigned int m_LastPreshiftIndex;
+	unsigned int m_LastPreshift;
+	HandleHolder *m_pList;
+	int field_14;
+	Hw::cCriticalSection m_CriticalSection;
+
+	BOOL startup(int capacity, Hw::cHeap &allocator)
+	{
+		if (m_pList)
+			return FALSE;
+
+		if (capacity >= 8192 * sizeof(HandleHolder))
+			return FALSE;
+
+		m_pList = new(allocator) HandleHolder[capacity];
+		if (!m_pList)
+			return FALSE;
+
+		for (int i = 0; i < capacity; i++)
+		{
+			m_pList[i].m_Handle.m_HandleValue = -1;
+			m_pList[i].m_Entity = nullptr;
+		}
+
+		m_Capacity = capacity;
+		m_Size = 0u;
+		m_LastPreshiftIndex = 0;
+		m_LastPreshift = 0;
+		m_CriticalSection.startup();
+
+		return TRUE;
+	}
+
+	void cleanup()
+	{
+		if (m_pList)
+		{
+			operator delete[](m_pList, (Hw::cHeap*)nullptr);
+			m_pList = nullptr;
+
+			m_CriticalSection.cleanup(); // typo?
+		}
+		m_CriticalSection.cleanup();
+	}
+
+	// adds a new entity and returns its handle, or 0 if the list is full
+	int add(tC *value)
+	{
+		cSectionLock lock(&m_CriticalSection);
+
+		if (m_Size == m_Capacity)
+			return 0;
+
+		unsigned int preshiftIndex = m_LastPreshiftIndex;
+		unsigned int preshift = m_LastPreshift; 
+
+		for (size_t i = 0; i < m_Capacity; ++i)
+		{
+			if (preshiftIndex >= m_Capacity)
+			{
+				++preshift;
+				preshiftIndex = 0;
+				if (preshift >= 256)
+					preshift = 0;
+			}
+			if (!m_pList[preshiftIndex].m_Handle.m_HandleValue)
+				break;
+
+			++preshiftIndex;
+		}
+
+		unsigned int j = (preshiftIndex | (preshift << 16)) << 8;
+		while (!j)
+		{
+			if (++preshift >= 256)
+				preshift = 0;
+
+			j = (preshiftIndex | (preshift << 16)) << 8;
+		}
+
+		m_pList[preshiftIndex].m_Handle.m_HandleValue = j;
+		m_pList[preshiftIndex].m_Entity = value;
+		++m_Size;
+
+		m_LastPreshiftIndex = preshiftIndex + 1;
+		m_LastPreshift = preshift;
+
+		return j;
+	}
+
+	// releases the entity associated with the given handle, if it exists
+	void release(int handle)
+	{
+		cSectionLock lock(&m_CriticalSection);
+		if (handle & 0xFFFFFF00)
+		{
+			unsigned int index = (unsigned short)(handle >> 8);
+			if (index >= m_Capacity)
+			{
+				MAKE_CALL(shared::base + 0x9D5650, void(__cdecl *)(const char*, ...), "[HandleManage] Handle release error: Invalid handle");
+				return;
+			}
+
+			if (HandleHolder *holder = &m_pList[index]; holder->m_Handle.m_HandleValue & 0xFFFFFF00)
+			{
+				if ((holder->m_Handle.m_HandleValue & 0xFFFFFF00) == (handle & 0xFFFFFF00))
+				{
+					holder->m_Handle.m_HandleValue = -1;
+					holder->m_Entity = nullptr;
+					--m_Size;
+				}
+				else
+				{
+					MAKE_CALL(shared::base + 0x9D5650, void(__cdecl *)(const char*, ...), "[HandleManage] Handle release error: Handle mismatch");
+				}
+			}
+			else
+			{
+				MAKE_CALL(shared::base + 0x9D5650, void(__cdecl *)(const char*, ...), "[HandleManage] Handle release error: Invalid work");
+			}
+		}
+	}
+
+	// retrieves the entity associated with the given handle, or nullptr if the handle is invalid
+	tType *get(int handle)
+	{
+		unsigned int index = (unsigned short)(handle >> 8);
+		if (index >= m_Capacity)
+		{
+			MAKE_CALL(shared::base + 0x9D5650, void(__cdecl *)(const char*, ...), "[HandleManage] Handle error: Invalid handle");
+			return nullptr;
+		}
+
+		HandleHolder *holder = &m_pList[index];
+		if (((handle ^ holder->m_Handle.m_HandleValue) & 0xFFFFFF00) != 0)
+			return nullptr;
+
+		return holder->m_Entity;
+	}
+
+	// swaps entities of A and B
+	int swap(int handleA, int handleB)
+	{
+		unsigned int indexA = (unsigned short)(handleA >> 8);
+		if (indexA >= m_Capacity)
+		{
+			MAKE_CALL(shared::base + 0x9D5650, void(__cdecl *)(const char*, ...), "[HandleManage] Handle error: Invalid handle");
+			return 0;
+		}
+
+		if (((handleA ^ m_pList[indexA].m_Handle.m_HandleValue) & 0xFFFFFF00) != 0)
+			return 0;
+
+		unsigned int indexB = (unsigned short)(handleB >> 8);
+		if (indexB >= m_Capacity)
+		{
+			MAKE_CALL(shared::base + 0x9D5650, void(__cdecl *)(const char*, ...), "[HandleManage] Handle error: Invalid handle");
+			return 0;
+		}
+
+		if (((handleB ^ m_pList[indexB].m_Handle.m_HandleValue) & 0xFFFFFF00) != 0)
+			return 0;
+
+		std::swap(m_pList[indexA].m_Entity, m_pList[indexB].m_Entity);
+		return 1;
+	}
+};
+
+class Hw::cHierarchyNode
+{
+	cHierarchyNode *m_pParent;
+public:
+	cHierarchyNode(cHierarchyNode *parent) { MAKE_CALL(shared::base + 0x9D6D50, void(__thiscall*)(cHierarchyNode *, cHierarchyNode *), this, parent); }
+	cHierarchyNode() : m_pParent(nullptr) {}
+	~cHierarchyNode() { MAKE_CALL(shared::base + 0x9D6D60, void(__thiscall*)(cHierarchyNode *), this); } 
+
+	// checks if this node is equal to the other node
+	int isEqual(const cHierarchyNode& other) const { MAKE_CALL(shared::base + 0x9D6D70, int(__thiscall*)(const cHierarchyNode *, const cHierarchyNode&), this, other); }
+	// checks if this node contains the other node in its hierarchy
+	int contains(const cHierarchyNode& other) const { MAKE_CALL(shared::base + 0x9D6D80, int(__thiscall*)(const cHierarchyNode *, const cHierarchyNode&), this, other); } // coulda woulda used a real comparison operation, rather than rely on calling
+};
+
 class Hw::cPrimHeap
 {
 public:
@@ -2323,11 +2648,28 @@ public:
 class Hw::cShader
 {
 public:
+	struct cVariable
+	{
+		int m_ShaderType; // 0 - vertex, 1 - pixel, 2 - both
+		int m_RegisterIndex;
+		unsigned int m_RegisterStride;
+	};
+
 	Hw::cVertexShader m_VertexShader;
 	Hw::cPixelShader m_PixelShader;
 	int field_24;
 
+	cShader()
+	{
+		MAKE_CALL(shared::base + 0xB9C190, void(__thiscall*)(cShader*), this);
+	}
+
 	virtual ~cShader() {};
+
+	void shutdown()
+	{
+		MAKE_VCALL(1, void(__thiscall*)(cShader*), this);
+	}
 };
 
 VALIDATE_SIZE(Hw::cShader, 0x28);
@@ -2341,7 +2683,7 @@ public:
 	virtual int startup() { return 0; }
 	virtual ~cVertexFormat() {}
 
-	int setVertexDeclaration(const D3DVERTEXELEMENT9* pVertexElements)
+	int createDxFormat(const D3DVERTEXELEMENT9* pVertexElements)
 	{
 		return MAKE_CALL(shared::base + 0xB9F050, int(__thiscall *)(cVertexFormat*, const D3DVERTEXELEMENT9*), this, pVertexElements);
 	}
@@ -3429,9 +3771,28 @@ public:
 	class cList
 	{
 	public:
-		iterator m_pBegin;
-		int m_UsedNum;
-		int m_FreeNum;
+		iterator m_pBegin = nullptr;
+		int m_UsedNum = 0;
+		int m_FreeNum = 0;
+
+		cList() // twice overhead because of the way the compiler generates code for this constructor
+		{
+			m_pBegin = iterator();
+			m_UsedNum = 0;
+			m_FreeNum = 0;
+		}
+
+		~cList()
+		{
+			cleanup();
+		}
+
+		void cleanup()
+		{
+			m_pBegin = iterator();
+			m_UsedNum = 0;
+			m_FreeNum = 0;
+		}
 	};
 
 	int field_4;
@@ -3440,10 +3801,35 @@ public:
 	cTag* m_pAllocated;
 	int m_Capacity;
 	Hw::cHeap* m_pHeap;
-	int field_24;
-	cList m_QueueUseList;
-	int field_34;
-	iterator m_pUsedBegin;
+
+	void cleanup()
+	{
+		if (m_pAllocated)
+		{
+			if (m_pHeap)
+				m_pHeap->deallocArray(m_pAllocated, 0);
+		}
+
+		m_UsedList.cleanup();
+
+		m_pHeap = nullptr;
+		m_pAllocated = nullptr;
+		m_Capacity = 0;
+	}
+
+	int create(int capacity, Hw::cHeap& rHeap)
+	{
+		cleanup();
+
+		m_pAllocated = (cTag*)rHeap.alloc(sizeof(cTag) * capacity);
+		if (!m_pAllocated)
+			return 0;
+
+		m_pHeap = &rHeap;
+		m_Capacity = capacity;
+		resetChain();
+		return 1;
+	}
 
 	void resetChain()
 	{
@@ -3476,7 +3862,7 @@ public:
 
 	virtual ~cHwLFFreeListTemp()
 	{
-
+		cleanup(); // but then m_UsedList is going to be cleaned up twice
 	}
 };
 

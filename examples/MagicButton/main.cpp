@@ -21,9 +21,8 @@ public:
 						if ((entity->m_ObjId & OBJ_CATEGORY_MASK) != OBJ_CATEGORY_EM)
 							continue;
 
-						BehaviorEmBase* enemy = (BehaviorEmBase*)entity->getBehavior();
-
-						if (enemy->getContext().hasInheritance(BehaviorEmBase::m_Context))
+						BehaviorEmBase* enemy = GetObjectAs<BehaviorEmBase>(entity->getBehavior());
+						if (enemy)
 						{
 							enemy->m_TransPos.y = -1000.0f;
 							enemy->place(enemy->m_TransPos, enemy->m_Rot);

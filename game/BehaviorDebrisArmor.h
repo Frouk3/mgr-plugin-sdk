@@ -39,7 +39,7 @@ public:
         MAKE_CALL(shared::base + 0x6A6B30, void(__thiscall *)(BehaviorDebrisArmor *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x173530C);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x173530C);
 };
 
 VALIDATE_SIZE(BehaviorDebrisArmor, 0x8E0);

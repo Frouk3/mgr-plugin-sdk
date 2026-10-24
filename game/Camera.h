@@ -44,9 +44,9 @@ public:
         MAKE_CALL(shared::base + 0x9A42D0, void(__thiscall *)(StateNode *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance *)(shared::base + 0x19C558C);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode *)(shared::base + 0x19C558C);
 
-    virtual ContextInstance& getContext() { return *(ContextInstance *)(shared::base + 0x19C558C); }
+    virtual Hw::cHierarchyNode& getHierarchy() { return *(Hw::cHierarchyNode *)(shared::base + 0x19C558C); }
     virtual ~StateNode() {}
 };
 
@@ -74,7 +74,7 @@ public:
         MAKE_CALL(shared::base + 0x9A7DE0, void(__thiscall *)(StateAnimation*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x19C63F8);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x19C63F8);
 };
 
 class Camera::StateBattle : public Camera::StateNode
@@ -102,7 +102,7 @@ public:
         MAKE_CALL(shared::base + 0x9A43F0, void(__thiscall *)(StateBattle*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x19C63E4);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x19C63E4);
 };
 
 class Camera::StatePerpetrator : public Camera::StateNode
@@ -177,7 +177,7 @@ public:
         MAKE_CALL(shared::base + 0x9A7B20, void(__thiscall *)(StateBattleFixed *), this);
     }
 
-    static inline ContextInstance& ms_Context = *(ContextInstance*)(shared::base + 0x19C63E8);
+    static inline Hw::cHierarchyNode& ms_Context = *(Hw::cHierarchyNode*)(shared::base + 0x19C63E8);
 };
 
 class Camera::StateGallery : public Camera::StateNode
@@ -253,7 +253,7 @@ public:
         MAKE_CALL(shared::base + 0x9A7C40, void(__thiscall *)(StateDiveKill *), this);
     }
 
-    static inline ContextInstance& ms_Context = *(ContextInstance*)(shared::base + 0x19C641C);
+    static inline Hw::cHierarchyNode& ms_Context = *(Hw::cHierarchyNode*)(shared::base + 0x19C641C);
 };
 
 class Camera::StateSlashingTarget : public Camera::StateNode
@@ -336,7 +336,7 @@ public:
         MAKE_CALL(shared::base + 0x9B7BE0, void(__thiscall *)(StateFps *), this);
     }
 
-    static inline ContextInstance& ms_Context = *(ContextInstance*)(shared::base + 0x19C63FC);
+    static inline Hw::cHierarchyNode& ms_Context = *(Hw::cHierarchyNode*)(shared::base + 0x19C63FC);
 };
 
 class Camera::StateLockOn : public Camera::StateNode

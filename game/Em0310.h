@@ -610,7 +610,7 @@ public:
         MAKE_CALL(shared::base + 0x6AD3E0, void(__thiscall *)(Em0310*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735140);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735140);
 };
 
 class Em0310Weapon : public BehaviorWeapon
@@ -626,7 +626,7 @@ public:
         MAKE_CALL(shared::base + 0x6A6470, void(__thiscall *)(Em0310Weapon *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735144);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735144);
 };
 
 class Em0310Pillar : public BehaviorBgBase
@@ -643,7 +643,7 @@ public:
         MAKE_CALL(shared::base + 0x6A64B0, void(__thiscall *)(Em0310Pillar *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735148);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735148);
 };
 
 class Em0310Shield : public Behavior
@@ -672,7 +672,7 @@ public:
         MAKE_CALL(shared::base + 0x6A6370, void(__thiscall *)(Em0310Shield *), this);
     }
 
-    static inline ContextInstance &m_Context = *(ContextInstance*)(shared::base + 0x173514C);
+    static inline Hw::cHierarchyNode &m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x173514C);
 };
 
 class Em0310QteObstacle : public BehaviorBgBase
@@ -694,7 +694,7 @@ public:
         MAKE_CALL(shared::base + 0x6A63D0, void(__thiscall *)(Em0310QteObstacle*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735150);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735150);
 };
 
 class Em0310QteCeiling : public BehaviorBgBase
@@ -711,7 +711,7 @@ public:
         MAKE_CALL(shared::base + 0x6A6410, void(__thiscall *)(Em0310QteCeiling*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735154);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735154);
 };
 
 class Em0310QteCeilingDebris : public BehaviorDebrisBase
@@ -727,7 +727,7 @@ public:
         MAKE_CALL(shared::base + 0x6AFB70, void(__thiscall *)(Em0310QteCeilingDebris*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735158);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735158);
 };
 
 class Em0310QteDummy : public Behavior
@@ -743,7 +743,7 @@ public:
         MAKE_CALL(shared::base + 0x6A6440, void(__thiscall *)(Em0310QteDummy *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x173515C);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x173515C);
 };
 
 class Em0310Debris : public BehaviorDebrisBase
@@ -759,7 +759,7 @@ public:
         MAKE_CALL(shared::base + 0x6AFC00, void(__thiscall *)(Em0310Debris *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735160);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735160);
 };
 
 VALIDATE_SIZE(Em0310Shield, 0x9B0);

@@ -119,7 +119,7 @@ public:
         MAKE_CALL(shared::base + 0x6B1A60, void(__thiscall *)(cItemFixVRPdaDlc*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735B00);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735B00);
 };
 
 VALIDATE_SIZE(cItemFixVRPdaDlc, 0xAE0);

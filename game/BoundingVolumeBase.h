@@ -79,9 +79,9 @@ public:
         MAKE_CALL(shared::base + 0x666C40, void(__thiscall *)(BoundingVolumeBase *, int), this, type);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17E99D0);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17E99D0);
 
-    virtual ContextInstance& getContext() { return m_Context; };
+    virtual Hw::cHierarchyNode& getHierarchy() { return m_Hierarchy; };
 };
 
 class BoundingSphere : public BoundingVolumeBase
@@ -97,7 +97,7 @@ public:
         MAKE_CALL(shared::base + 0x666F90, void(__thiscall *)(BoundingSphere *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17E99D4);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17E99D4);
 };
 
 class BoundingBox : public BoundingVolumeBase
@@ -129,7 +129,7 @@ public:
         MAKE_CALL(shared::base + 0x667B60, void(__thiscall *)(BoundingBox *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17E99D8);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17E99D8);
 };
 
 class BoundingCylinder : public BoundingVolumeBase
@@ -145,7 +145,7 @@ public:
         MAKE_CALL(shared::base + 0x6681F0, void(__thiscall *)(BoundingCylinder *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17E99DC);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17E99DC);
 };
 
 class BoundingCapsule : public BoundingVolumeBase
@@ -289,7 +289,7 @@ public:
         MAKE_CALL(shared::base + 0x6685C0, void(__thiscall *)(BoundingCapsule *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17E99E0);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17E99E0);
 };
 
 VALIDATE_SIZE(BoundingVolumeBase, 0x100);

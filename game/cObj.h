@@ -50,7 +50,7 @@ public:
 
     // vft
 
-    ContextInstance& getContext() { return MAKE_VCALL(1, ContextInstance&(__thiscall*)(cObj *), this); }
+    Hw::cHierarchyNode& getHierarchy() { return MAKE_VCALL(1, Hw::cHierarchyNode&(__thiscall*)(cObj *), this); }
     BOOL createDummy() { return MAKE_VCALL(2, BOOL(__thiscall*)(cObj*), this); }
     void fadeOut() { MAKE_VCALL(3, void(__thiscall*)(cObj*), this); }
     void updateBoneTransform() { MAKE_VCALL(6, void(__thiscall*)(cObj*), this); }
@@ -60,7 +60,28 @@ public:
 
     // vft end 
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x177B380);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x177B380);
 };
+
+// returns the object as the specified type if it is of that type or a derived type, otherwise returns nullptr
+template<class T = cObj>
+T* GetObjectAs(cObj *pObj)
+{
+    if (!pObj)
+        return nullptr;
+
+    return (T*)(pObj->getHierarchy().hasInheritance(T::m_Hierarchy) ? pObj : nullptr);
+}
+
+// enforces the object to be that of the specified type, otherwise returns nullptr
+// useful for objects that are final types and cannot be derived from(like Pl0010, Em0020, etc.)
+template<class T = cObj>
+T* GetObjectStrictAs(cObj *pObj)
+{
+    if (!pObj)
+        return nullptr;
+
+    return (T*)(pObj->getHierarchy().isEqual(T::m_Hierarchy) ? pObj : nullptr);
+}
 
 VALIDATE_SIZE(cObj, 0x530);

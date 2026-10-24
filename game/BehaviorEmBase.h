@@ -105,7 +105,7 @@ public:
         MAKE_VCALL(214, void(__thiscall *)(BehaviorEmBase*, int, cEspControler*), this, effId, pEsp);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17E9C78);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17E9C78);
 };
 
 VALIDATE_SIZE(BehaviorEmBase, 0xDC0);

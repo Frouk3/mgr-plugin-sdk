@@ -1546,7 +1546,7 @@ public:
         MAKE_CALL(shared::base + 0x696030, void(__thiscall *)(Behavior*, int, float), this, node, playbackSpeed);
     }
 
-    static inline ContextInstance &m_Context = *(ContextInstance*)(shared::base + 0x17E9C20);
+    static inline Hw::cHierarchyNode &m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17E9C20);
 };
 
 class BehaviorData

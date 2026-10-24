@@ -139,7 +139,7 @@ public:
         return MAKE_CALL(shared::base + 0x68EEA0, int (__thiscall *)(BehaviorAppBase *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17E9C24);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17E9C24);
 };
 
 VALIDATE_SIZE(BehaviorAppBase, 0xA00);

@@ -57,14 +57,14 @@ namespace lib
             {
                 if (m_AllocatorProxy)
                 {
-                    operator delete(m_AllocatorProxy, (Hw::cHeap*)m_Allocator);
+                    operator delete(m_AllocatorProxy, m_Allocator.getHeap());
                     m_AllocatorProxy = nullptr;
                 }
             }
 
             virtual void shutdown() override
             {
-                operator delete(this, (Hw::cHeap*)m_Allocator); // Superweird
+                operator delete(this, m_Allocator.getHeap()); // Superweird
             }
         };
 
@@ -103,7 +103,7 @@ namespace lib
 
                 virtual void free(void* block)
                 {
-                    m_Allocator.free(block);
+                   this->m_Allocator.free(block);
                 }
             };
         };
@@ -194,6 +194,11 @@ namespace lib
             void cleanup()
             {
                 releaseCore();
+            }
+
+            ~AllocatorHelper()
+            {
+                cleanup();
             }
 
         private:
@@ -622,31 +627,28 @@ public:
             memcpy(this->m_pArray, other.m_pArray, sizeof(T) * other.m_Capacity);
     }
 
-    bool create(size_t capacity, Hw::cHeap*& pHeap)
+    bool create(size_t capacity, const sys::AllocatorByHeap& pHeap)
     {
         cleanup();
-        helper::AllocatorHelper<Hw::cHeap> helpa(pHeap);
-        if (helpa.create(*pHeap) && helpa.m_Allocator)
+        helper::AllocatorHelper<sys::AllocatorByHeap> helpa(pHeap);
+        if (helpa.create(pHeap.getHeap()) && helpa.m_Allocator)
         {
-            if (T* mem = new(*helpa.m_Allocator) T[capacity]; mem)
+            if (void *mem = helpa.m_Allocator->allocate(sizeof(T) * capacity); mem)
             {
                 m_Helper = helpa;
-                if (this->m_pArray)
-                    this->m_Size = 0;
-                this->m_Capacity = sizeof(T) * capacity / sizeof(T);
+                this->clear();
+                
+                this->m_Capacity = (sizeof(T) * capacity) / sizeof(T); // Unethical
                 this->m_pArray = mem;
-                helpa.cleanup();
                 return true;
             }
             else
             {
-                helpa.cleanup();
                 return false;
             }
         }
         else
         {
-            helpa.cleanup();
             return false;
         }
 
@@ -674,11 +676,11 @@ public:
     }
 };
 
-template <typename T, typename allocator = Hw::cHeap>
+template <typename T, typename allocator = sys::AllocatorByHeap>
 class lib::DynamicArray : public lib::Array<T>
 {
 public:
-    allocator *m_Allocator;
+    allocator m_Allocator;
 
     DynamicArray() : Array<T>()
     {
@@ -689,7 +691,7 @@ public:
     {
         if (this->m_pArray)
         {
-			operator delete[](this->m_pArray, m_Allocator);
+			m_Allocator.free(this->m_pArray);
             this->m_pArray = nullptr;
         }
 
@@ -766,8 +768,7 @@ public:
            if (newSize <= 0x20) // Minimum for 32? Why?
                newSize = 0x20;
 
-           T* newArray = new(m_Allocator) T[newSize];
-
+           T* newArray = (T*)m_Allocator.alloc(sizeof(T) * newSize);
            if (newArray)
            {
                if (this->m_Size && this->m_pArray)
@@ -777,7 +778,7 @@ public:
 
                if (this->m_pArray)
                {
-                   delete[] this->m_pArray;
+                   m_Allocator.free(this->m_pArray);
                    this->m_pArray = 0;
                    this->m_Capacity = 0;
                }
@@ -795,7 +796,7 @@ public:
         std::swap(this->m_pArray, other.m_pArray);
         std::swap(this->m_Size, other.m_Size);
         std::swap(this->m_Capacity, other.m_Capacity);
-        // std::swap(this->m_Allocator, other.m_Allocator); // for clearence // I'm not sure if this is actually in the Engine's code
+        std::swap(this->m_Allocator, other.m_Allocator); // for clearence // I'm not sure if this is actually in the Engine's code
     }
 
     void resize(size_t size)
@@ -809,7 +810,7 @@ public:
             if (size <= this->m_Size) // new size of array cannot hold old elements
                 return;
 
-            T* newArray = new(m_Allocator) T[size];
+            T* newArray = (T*)m_Allocator.alloc(sizeof(T) * size);
             if (newArray)
             {
                 if (this->m_Size && this->m_pArray)
@@ -817,7 +818,7 @@ public:
 
                 if (this->m_pArray)
                 {
-					delete[] this->m_pArray;
+					m_Allocator.free(this->m_pArray);
 
                     this->m_pArray = nullptr;
                     this->m_Capacity = 0;

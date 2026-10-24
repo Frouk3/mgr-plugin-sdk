@@ -11,7 +11,7 @@ public:
         MAKE_CALL(shared::base + 0x6A6D90, void(__thiscall *)(CodecModelObj *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735430);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735430);
 };
 
 VALIDATE_SIZE(CodecModelObj, 0x870);

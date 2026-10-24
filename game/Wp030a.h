@@ -2,9 +2,6 @@
 
 #include <Behavior.h>
 
-/// PG: Perhaps we should have base rather than declaring each field for each weapon individually
-/// PG: HELL YEAH! *leaves this class untouched*
-
 class Wp030a : public Behavior
 {
 public:
@@ -38,7 +35,7 @@ public:
         MAKE_CALL(shared::base + 0x6A6750, void(__thiscall *)(Wp030a*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735450);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735450);
 };
 
 VALIDATE_SIZE(Wp030a, 0x8D0);

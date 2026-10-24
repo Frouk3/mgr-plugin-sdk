@@ -13,11 +13,11 @@ public:
     int field_C;
     int field_10;
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735D64);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735D64);
 
     ContentsBase(Hw::cHeap &rHeap, int id) { MAKE_CALL(shared::base + 0x4DC280, void(__thiscall *)(ContentsBase *, Hw::cHeap &, int), this, rHeap, id); }
 
-    virtual ContextInstance& getContext() { return *(ContextInstance*)(shared::base + 0x1735D64); }
+    virtual Hw::cHierarchyNode& getHierarchy() { return *(Hw::cHierarchyNode*)(shared::base + 0x1735D64); }
     virtual ~ContentsBase() {}
     virtual void startup() {}
     virtual void update() {}

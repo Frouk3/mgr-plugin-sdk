@@ -237,7 +237,7 @@ public:
         MAKE_CALL(shared::base + 0x6AE770, void(__thiscall *)(Em0700 *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17351C0);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17351C0);
 };
 
 class Em0700Face : public Behavior
@@ -249,7 +249,7 @@ public:
         MAKE_CALL(shared::base + 0x6A66B0, void(__thiscall *)(Em0700Face *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17351C4);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17351C4);
 };
 
 VALIDATE_SIZE(Em0700Face, 0x870);

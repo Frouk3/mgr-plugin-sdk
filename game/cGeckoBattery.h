@@ -139,7 +139,7 @@ public:
         MAKE_CALL(shared::base + 0x6AEE90, void(__thiscall *)(cGeckoBattery*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17E9D70);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17E9D70);
 };
 
 VALIDATE_SIZE(cGeckoBattery, 0xC00);

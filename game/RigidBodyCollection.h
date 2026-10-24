@@ -10,6 +10,6 @@ public:
     int field_14;
     int field_18;
 
-    virtual ContextInstance &getContext() {};
+    virtual Hw::cHierarchyNode &getHierarchy() {};
     virtual ~RigidBodyCollection() {};
 };

@@ -38,9 +38,9 @@ namespace Hooks
 		{ \
 		public: \
 			static inline ret __fastcall name(C pThis, void* edx, ##__VA_ARGS__); \
-			static inline ret(__thiscall *original)(C pThis, ##__VA_ARGS__) = nullptr; \
+			static inline ret(__thiscall *original)(C, ##__VA_ARGS__) = nullptr; \
 			hook_##name() : cBaseHook((LPVOID)(target), name, !disable, (LPVOID*)&original) {} \
 		}; \
 	} \
 	Hooks::hook_##name Hook_##name; \
-	ret Hooks::hook_##name::name(C pThis, void* edx, ##__VA_ARGS__)
+	ret Hooks::hook_##name::name(C pThis, void *edx, ##__VA_ARGS__)

@@ -18,5 +18,5 @@ public:
     int field_2C;
 
     
-    virtual ContextInstance& getContext() { ContextInstance context; return context; };
+    virtual Hw::cHierarchyNode& getHierarchy() { Hw::cHierarchyNode context; return context; };
 };

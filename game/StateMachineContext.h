@@ -8,8 +8,8 @@ public:
 	StateMachineFactory* m_pFactory;
 	float field_8;
 
-	static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x19C53C0);
+	static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x19C53C0);
 
-	virtual ContextInstance& getContext() { return *(ContextInstance*)(shared::base + 0x19C53C0); }
+	virtual Hw::cHierarchyNode& getHierarchy() { return *(Hw::cHierarchyNode*)(shared::base + 0x19C53C0); }
 	virtual ~StateMachineContext() {};
 };

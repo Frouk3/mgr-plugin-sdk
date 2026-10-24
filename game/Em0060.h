@@ -95,7 +95,7 @@ public:
         MAKE_CALL(shared::base + 0x6AF040, void(__thiscall *)(Em0060Battery*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734C84);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734C84);
 };
 
 class Em0060 : public BehaviorEmBase
@@ -739,7 +739,7 @@ public:
         MAKE_CALL(shared::base + 0x6AC940, void(__thiscall *)(Em0060 *), this);
     }
 
-    static inline ContextInstance &m_Context = *(ContextInstance*)(shared::base + 0x1734C80);
+    static inline Hw::cHierarchyNode &m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734C80);
 };
 
 VALIDATE_SIZE(Em0060Battery, 0xB50);

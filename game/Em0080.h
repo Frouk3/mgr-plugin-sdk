@@ -16,7 +16,7 @@ public:
         MAKE_CALL(shared::base + 0x6AFA50, void(__thiscall *)(Em0080Debris*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734D80);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734D80);
 };
 
 class Em0080 : public BehaviorEmBase
@@ -967,7 +967,7 @@ public:
         MAKE_CALL(shared::base + 0x6ACCB0, void(__thiscall *)(Em0080 *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734D70);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734D70);
 };
 
 VALIDATE_SIZE(Em0080Debris, 0x990);

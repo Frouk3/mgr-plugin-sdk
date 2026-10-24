@@ -611,7 +611,7 @@ public:
         MAKE_CALL(shared::base + 0x6AC300, void(__thiscall *)(Em0600*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17351A0);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17351A0);
 };
 
 class Em060c : public Behavior
@@ -623,7 +623,7 @@ public:
         MAKE_CALL(shared::base + 0x6A61C0, void(__thiscall *)(Em060c *), this);
     }
 
-    static inline ContextInstance &m_Context = *(ContextInstance*)(shared::base + 0x17351A4);
+    static inline Hw::cHierarchyNode &m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17351A4);
 };
 
 class Em0600Gun : public BehaviorAppBase
@@ -671,7 +671,7 @@ public:
         MAKE_CALL(shared::base + 0x6AC4F0, void(__thiscall *)(Em0600Gun *), this);
     }
 
-    static inline ContextInstance &m_Context = *(ContextInstance*)(shared::base + 0x17351A8);
+    static inline Hw::cHierarchyNode &m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17351A8);
 };
 
 VALIDATE_SIZE(Em060c, 0x870);

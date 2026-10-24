@@ -451,7 +451,7 @@ public:
         MAKE_CALL(shared::base + 0x6B1C50, void(__thiscall *)(EmC010*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17357A0);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17357A0);
 };
 
 class EmC010Magazine : public BehaviorPartsModel
@@ -471,7 +471,7 @@ public:
         MAKE_CALL(shared::base + 0x6B40F0, void(__thiscall *)(EmC010Magazine*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17357A4);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17357A4);
 };
 
 class EmC010WeaponShield : public EmC010Weapon
@@ -487,7 +487,7 @@ public:
         MAKE_CALL(shared::base + 0x6B4260, void(__thiscall *)(EmC010WeaponShield *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17357AC);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17357AC);
 };
 
 class EmC010RPGBullet : public Em0010RPGBullet
@@ -499,7 +499,7 @@ public:
         MAKE_CALL(shared::base + 0x6B41A0, void(__thiscall *)(EmC010RPGBullet*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17357B0);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17357B0);
 };
 
 VALIDATE_SIZE(EmC010WeaponShield, 0x8E0);

@@ -11,7 +11,7 @@ public:
         MAKE_CALL(shared::base + 0x6A69C0, void(__thiscall *)(Em0190SearchLight*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734F28);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734F28);
 };
 
 class Em0190MoveCheckLinearCastCollector : public hkpAllCdPointCollector{};
@@ -61,7 +61,7 @@ public:
         MAKE_CALL(shared::base + 0x6A6BE0, void(__thiscall *)(Em0190Debris *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734F24);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734F24);
 };
 
 class Em0190 : public BehaviorEmBase
@@ -371,7 +371,7 @@ public:
         MAKE_CALL(shared::base + 0x6AF4A0, void(__thiscall *)(Em0190 *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734F20);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734F20);
 };
 
 VALIDATE_SIZE(Em0190SearchLight, 0x870);

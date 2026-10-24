@@ -9,9 +9,9 @@ struct AnimationMap
     struct Unit
     {
         int m_Id;
-        int field_4;
+        int field_4; // padding?
         char m_pName[4];
-        int field_C;
+        int field_C; // padding?
         int m_Loop;
         float m_Interpolate;
         float m_StartFrame;

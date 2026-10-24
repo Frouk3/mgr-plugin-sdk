@@ -64,7 +64,7 @@ public:
         MAKE_CALL(shared::base + 0x6A6B60, void(__thiscall *)(BehaviorDebrisEmActor *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735314);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735314);
 };
 
 VALIDATE_SIZE(BehaviorDebrisEmActor, 0x910);

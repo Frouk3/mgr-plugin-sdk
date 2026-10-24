@@ -28,7 +28,7 @@ public:
     char field_1E;
     char field_1F;
 
-    virtual ContextInstance& getContext() {static ContextInstance context; return context; };
+    virtual Hw::cHierarchyNode& getHierarchy() {static Hw::cHierarchyNode context; return context; };
     virtual ~RayCastWork() {};
 };
 

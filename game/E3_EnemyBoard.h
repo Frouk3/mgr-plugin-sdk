@@ -48,7 +48,7 @@ public:
         MAKE_CALL(shared::base + 0x6B0AC0, void(__thiscall *)(E3_EnemyBoard*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734B4C);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734B4C);
 };
 
 VALIDATE_SIZE(E3_EnemyBoard, 0xF80);

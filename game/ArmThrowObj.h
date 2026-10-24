@@ -131,7 +131,7 @@ public:
         MAKE_CALL(shared::base + 0x6B3F20, void(__thiscall *)(ArmThrowObj*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735AD8);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735AD8);
 };
 
 VALIDATE_SIZE(ArmThrowObj, 0x1550);

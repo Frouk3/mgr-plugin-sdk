@@ -10,6 +10,6 @@ public:
     int field_4;
     HitData *m_pHitData;
 
-    virtual ContextInstance& getContext() { return *(ContextInstance*)(shared::base + 0x19C52FC); }; // will be overriden by constructor
+    virtual Hw::cHierarchyNode& getHierarchy() { return *(Hw::cHierarchyNode*)(shared::base + 0x19C52FC); }; // will be overriden by constructor
     virtual ~CollisionUserData() {};
 };

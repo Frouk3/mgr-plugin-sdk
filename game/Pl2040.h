@@ -230,7 +230,7 @@ public:
         MAKE_CALL(shared::base + 0x6AB650, void (__thiscall *)(Pl2040 *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance *)(shared::base + 0x1735420);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode *)(shared::base + 0x1735420);
 };
 
 VALIDATE_SIZE(Pl2040, 0x13F0);

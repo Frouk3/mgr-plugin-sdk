@@ -169,7 +169,7 @@ public:
 
     // vft start
 
-    virtual ContextInstance& getContext() { return *(ContextInstance*)(shared::base + 0x19C52F0); } // Dummy for virtual table
+    virtual Hw::cHierarchyNode& getHierarchy() { return *(Hw::cHierarchyNode*)(shared::base + 0x19C52F0); } // Dummy for virtual table
 
     void processAndRecordRelevantCollisions(Collision *collider)
     {

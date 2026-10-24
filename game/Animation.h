@@ -98,59 +98,48 @@ public:
     public:
         class NodeListener;
     public:
-        class Node
+        class Node : public Hw::Structure::Tree<Node>, public Hw::HandledWork<int, -1>
         {
-        public:
-            int field_4; // those fields up to field_10 are nodes of tree structure
-            int field_8;
-            int field_C;
-            int field_10;
-            int field_14;
-            int field_18;
-            int field_1C;
+        public: // tree -> 0x4 ==> 0x14, handled work -> 0x18 -> sizeof 4
+            int m_NodeId;
             char m_AnimationName[64];
             int field_60;
-            int field_64;
-            float field_68;
-            float field_6C;
-            float m_fLocalPlaybackSpeed;
-            float m_fLocalPlaybackRate;
-            float field_78;
+            int m_AnimFlags;
+            float m_LocalWeight;
+            float m_LocalWeightRate;
+            float m_LocalPlaybackSpeed;
+            float m_LocalPlaybackRate;
+            float m_PlaybackSpeed;
             int field_7C;
             int field_80;
-            EspCtrlCustomImpl *field_84;
+            EspCtrlCustomImpl* field_84;
             NodeListener* field_88;
             NodeListener* field_8C;
 
-            static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x19D9438);
+            static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x19D9438);
 
-            virtual ContextInstance& getContext() {return *(ContextInstance*)(shared::base + 0x19D9438); }
+            virtual Hw::cHierarchyNode& getHierarchy() { return *(Hw::cHierarchyNode*)(shared::base + 0x19D9438); }
 
-            Node() { MAKE_CALL(shared::base + 0xA2E330, void(__thiscall *)(Node*), this); }
+            Node() { MAKE_CALL(shared::base + 0xA2E330, void(__thiscall*)(Node*), this); }
 
             virtual ~Node() {};
 
             // vft start
 
-            void setCurrentTime(float time, _In_opt_ Node *from) { MAKE_VCALL(11, void(__thiscall*)(Node *, float, Node *), this, time, from); }
-            void setCurrentTimeSlide(float timeSlide, _In_opt_ Node *from) { MAKE_VCALL(12, void(__thiscall*)(Node *, float, Node *), this, timeSlide, from); }
-            float getCurrentTime() { return MAKE_VCALL(13, float(__thiscall*)(Node *), this); }
-            float getElapsedTime() { return MAKE_VCALL(14, float(__thiscall*)(Node *), this); }
-            float getMaxTime() { return MAKE_VCALL(15, float(__thiscall*)(Node *), this); }
-            void applyPlaybackSpeed() { MAKE_VCALL(24, void(__thiscall*)(Node *), this); }
-            void applyLocalWeight() { MAKE_VCALL(25, void(__thiscall*)(Node *), this); }
+            void setCurrentTime(float time, _In_opt_ Node* from) { MAKE_VCALL(11, void(__thiscall*)(Node*, float, Node*), this, time, from); }
+            void setCurrentTimeSlide(float timeSlide, _In_opt_ Node* from) { MAKE_VCALL(12, void(__thiscall*)(Node*, float, Node*), this, timeSlide, from); }
+            float getCurrentTime() { return MAKE_VCALL(13, float(__thiscall*)(Node*), this); }
+            float getElapsedTime() { return MAKE_VCALL(14, float(__thiscall*)(Node*), this); }
+            float getMaxTime() { return MAKE_VCALL(15, float(__thiscall*)(Node*), this); }
+            void applyPlaybackSpeed() { MAKE_VCALL(24, void(__thiscall*)(Node*), this); }
+            void applyLocalWeight() { MAKE_VCALL(25, void(__thiscall*)(Node*), this); }
             // vft end
 
-            BOOL setup(int nodeId, const char *name, int flags, int a5) { return MAKE_CALL(shared::base + 0xA339B0, BOOL(__thiscall*)(Node *, int, const char *, int, int), this, nodeId, name, flags, a5); }
-            BOOL setLocalPlaybackSpeed(float speed) { return MAKE_CALL(shared::base + 0xA26480, BOOL(__thiscall*)(Node *, float), this, speed); }
-            BOOL setLocalPlaybackRate(float rate) { return MAKE_CALL(shared::base + 0xA264C0, BOOL(__thiscall*)(Node *, float), this, rate); }
-            BOOL setLocalWeight(float weight) { return MAKE_CALL(shared::base + 0xA26500, BOOL(__thiscall*)(Node *, float), this, weight); }
-            BOOL applyAttributes() { return MAKE_CALL(shared::base + 0xA26430, BOOL(__thiscall*)(Node *), this); } // applies local playback speed/rate/weight
-        };
-
-        class NodeHandle : public sHandle<Node> // might not be confirmed
-        {
-        public: 
+            BOOL setup(int nodeId, const char* name, int flags, int a5) { return MAKE_CALL(shared::base + 0xA339B0, BOOL(__thiscall*)(Node*, int, const char*, int, int), this, nodeId, name, flags, a5); }
+            BOOL setLocalPlaybackSpeed(float speed) { return MAKE_CALL(shared::base + 0xA26480, BOOL(__thiscall*)(Node*, float), this, speed); }
+            BOOL setLocalPlaybackRate(float rate) { return MAKE_CALL(shared::base + 0xA264C0, BOOL(__thiscall*)(Node*, float), this, rate); }
+            BOOL setLocalWeight(float weight) { return MAKE_CALL(shared::base + 0xA26500, BOOL(__thiscall*)(Node*, float), this, weight); }
+            BOOL applyAttributes() { return MAKE_CALL(shared::base + 0xA26430, BOOL(__thiscall*)(Node*), this); } // applies local playback speed/rate/weight
         };
 
         class NodeBlend : public Node
@@ -221,7 +210,7 @@ public:
                 NodeHandler() { MAKE_CALL(shared::base + 0xA41B70, void(__thiscall *)(NodeHandler *), this); }
             };
 
-            NodeHandler m_aMotionNodes[16];
+            NodeHandler m_pMotionNodes[16];
 
             // index can also be served as a handle of the node
             Animation::Motion::Node *getNode(int index) { return MAKE_CALL(shared::base + 0xA33DF0, Animation::Motion::Node *(__thiscall *)(Animation::Motion::NodeSlot *, int), this, index); }
@@ -596,7 +585,8 @@ public:
     HandIk() { MAKE_CALL(shared::base + 0xA2CD70, void(__thiscall *)(HandIk *), this); }
 };
 
-inline HandleManager<Animation::Motion::Node> &g_MotionNodeHandleManager = *(HandleManager<Animation::Motion::Node>*)(shared::base + 0x19D9488);
+inline Hw::HandleManage<Animation::Motion::Node> &g_NodeMotionHandleManage = *(Hw::HandleManage<Animation::Motion::Node> *)(shared::base + 0x19D9488);
 
+VALIDATE_SIZE(Animation::Motion::Node, 0x90);
 VALIDATE_SIZE(Animation::HandIk, 0xF0);
 VALIDATE_SIZE(Animation, 0x344);

@@ -17,7 +17,7 @@ public:
         MAKE_CALL(shared::base + 0x6B59C0, void(__thiscall *)(Em0130Weapon *), this);
     }
 
-    static inline ContextInstance &m_Context = *(ContextInstance*)(shared::base + 0x1735514);
+    static inline Hw::cHierarchyNode &m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735514);
 };
 
 class Em0130Face : public Behavior
@@ -29,7 +29,7 @@ public:
         MAKE_CALL(shared::base + 0x6A6F40, void(__thiscall *)(Em0130Face *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance *)(shared::base + 0x173551C);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode *)(shared::base + 0x173551C);
 };
 
 class Em0130Debris : public RayArmorDebris
@@ -49,7 +49,7 @@ public:
         MAKE_CALL(shared::base + 0x6B5A70, void(__thiscall *)(Em0130Debris *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735518);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735518);
 };
 
 class Em0130 : public EmBaseDLC
@@ -309,7 +309,7 @@ public:
         MAKE_CALL(shared::base + 0x6B57D0, void(__thiscall *)(Em0130*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735510);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735510);
 };
 
 VALIDATE_SIZE(Em0130Weapon, 0x8D0);

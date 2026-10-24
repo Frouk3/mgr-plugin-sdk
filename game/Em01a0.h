@@ -17,7 +17,7 @@ public:
         MAKE_CALL(shared::base + 0x6A65D0, void(__thiscall *)(Em01a0Sai *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734F50);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734F50);
 };
 
 class Em01a0Upper : public BehaviorEmBase
@@ -37,7 +37,7 @@ public:
         MAKE_CALL(shared::base + 0x6ADF90, void(__thiscall *)(Em01a0Upper*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734F3C);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734F3C);
 };
 
 class Em01a0Parts : public BehaviorPartsModel
@@ -103,7 +103,7 @@ public:
         MAKE_CALL(shared::base + 0x6C0F40, void(__thiscall *)(Em01a0Parts*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734F38);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734F38);
 };
 
 class Em01a0Line : public Behavior
@@ -132,7 +132,7 @@ public:
         MAKE_CALL(shared::base + 0x6A6620, void(__thiscall *)(Em01a0Line *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734F54);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734F54);
 };
 
 class Em01a0 : public BehaviorEmBase
@@ -525,7 +525,7 @@ public:
         MAKE_CALL(shared::base + 0x6ADE00, void(__thiscall *)(Em01a0*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734F34);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734F34);
 };
 
 VALIDATE_SIZE(Em01a0Sai, 0x8D0);

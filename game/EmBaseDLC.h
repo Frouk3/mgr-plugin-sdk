@@ -22,7 +22,7 @@ public:
 		MAKE_VCALL(220, void(__thiscall *)(EmBaseDLC *, void *), this, a2);
 	}
 
-	static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x17E9C3C);
+	static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x17E9C3C);
 };
 
 VALIDATE_SIZE(EmBaseDLC, 0xE90);

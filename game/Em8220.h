@@ -28,7 +28,7 @@ public:
         MAKE_CALL(shared::base + 0x6B5DE0, void(__thiscall *)(Em8220Weapon*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735744);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735744);
 };
 
 class Em8220 : public EmBaseDLC
@@ -688,7 +688,7 @@ public:
         MAKE_CALL(shared::base + 0x6B5B90, void(__thiscall *)(Em8220*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1735740);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1735740);
 };
 
 

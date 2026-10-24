@@ -16,7 +16,7 @@ public:
         MAKE_CALL(shared::base + 0x6B0F40, void(__thiscall *)(BaContainer*), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734D74);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734D74);
 };
 
 class BaContainerParts : public BehaviorAppBase
@@ -107,7 +107,7 @@ public:
         MAKE_CALL(shared::base + 0x6B0F90, void(__thiscall *)(BaContainerParts *), this);
     }
 
-    static inline ContextInstance& m_Context = *(ContextInstance*)(shared::base + 0x1734D78);
+    static inline Hw::cHierarchyNode& m_Hierarchy = *(Hw::cHierarchyNode*)(shared::base + 0x1734D78);
 };
 
 VALIDATE_SIZE(BaContainerParts, 0x1490);
