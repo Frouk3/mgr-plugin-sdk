@@ -10,8 +10,11 @@ class PlayerAdrenaline
         Events::OnTickEvent += []()
         {
             cSlowRateManager* SlowRateManager = &g_RateMan;
-            Pl0000 *player = g_Scene.m_pPlayer;
+            Pl0000 *player = GetObjectAs<Pl0000>(g_Scene.m_pPlayer);
             static bool once = false;
+
+            if (!player)
+                return;
 
             if (player->m_Hp / player->getMaxHealth() <= 0.4f)
             {

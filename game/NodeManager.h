@@ -19,7 +19,7 @@ struct NodeManager
         int field_20;
         int field_24;
         Hw::cHeapVariable *m_Allocator;
-        lib::DynamicArray<waypoint::WaypointNode, Hw::cHeapVariable> m_Nodes;
+        lib::DynamicArray<waypoint::WaypointNode, sys::AllocatorByHeap> m_Nodes;
         int field_40;
         int field_44;
         int field_48;

@@ -3,27 +3,15 @@
 
 namespace Fw
 {
-    namespace String
+    // strcpy behaviour
+    static inline void StringCopy(char *buff, size_t size, const char *str)
     {
-        template <size_t N>
-        inline void format(char(&buffer)[N], const char* fmt, ...)
-        {
-            va_list args;
-            va_start(args, fmt);
-            vsprintf_s(buffer, fmt, args);
-            va_end(args);
-        }
+        return MAKE_CALL(shared::base + 0xB4CE10, void(__cdecl*)(char *, size_t, const char*), buff, size, str);
+    }
 
-        template <size_t N>
-        inline void append(char(&buffer)[N], const char *str)
-        {
-            strcat_s(buffer, N, str);
-        }
-
-        template <size_t N>
-        inline void copy(char(&buffer)[N], const char *str, rsize_t maxCount)
-        {
-            strncpy_s(buffer, N, str, maxCount);
-        }
+    // strcpy + strcat behaviour
+    static inline void StringCopyCat(char *buff, size_t size, const char *cpy, const char *cat)
+    {
+        return MAKE_CALL(shared::base + 0xB86700, void(__cdecl*)(char*, size_t, const char *, const char*), buff, size, cpy, cat);
     }
 }

@@ -487,6 +487,18 @@ public:
         return true;
     }
 
+    bool fill(int num, const T& value)
+    {
+        clear();
+        while (num-- > 0)
+        {
+            if (!pushBack(value))
+                return false;
+        }
+
+        return true;
+    }
+
     // Bubble sort: Sorts the array using the bubble sort algorithm
     void bubbleSort(const bool(*callback)(T* current, T* next)) // do not let the user modify the array
     {
@@ -587,6 +599,15 @@ public:
         this->m_pArray = m_Storage;
         this->m_Size = 0;
         this->m_Capacity = Size;
+    }
+
+    StaticArray(int num, const T& value)
+    {
+        this->m_pArray = m_Storage;
+        this->m_Size = 0;
+        this->m_Capacity = Size;
+
+        fill(num, value);
     }
 
     // default constructor and destructors are confirmed by the game's code analysis

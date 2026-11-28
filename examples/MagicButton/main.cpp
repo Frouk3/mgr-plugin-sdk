@@ -21,7 +21,7 @@ public:
 						if ((entity->m_ObjId & OBJ_CATEGORY_MASK) != OBJ_CATEGORY_EM)
 							continue;
 
-						BehaviorEmBase* enemy = GetObjectAs<BehaviorEmBase>(entity->getBehavior());
+						BehaviorEmBase* enemy = GetObjectAs<BehaviorEmBase>(entity->getBehavior()); // if it is truly an enemy class, the pointer won't be null
 						if (enemy)
 						{
 							enemy->m_TransPos.y = -1000.0f;

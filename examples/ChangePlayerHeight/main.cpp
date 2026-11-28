@@ -9,7 +9,7 @@ public:
     {
         Events::OnTickEvent += []()
         {
-            Pl0000 *player = g_Scene.m_pPlayer;
+            BehaviorAppBase *player = GetObjectAs<BehaviorAppBase>(g_Scene.m_pPlayer);
 
             if (!player)
                 return;

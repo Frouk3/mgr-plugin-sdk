@@ -8,7 +8,7 @@ public:
     {
         Events::OnTickEvent += []()
         {
-            Pl0000* player = g_Scene.m_pPlayer;
+            Pl0000* player = GetObjectAs<Pl0000>(g_Scene.m_pPlayer);
 
             if (player)
             {

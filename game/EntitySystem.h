@@ -73,7 +73,7 @@ struct EntitySystem
 	/*
 	from what I can say from the field down below, it seems that PlatinumGames had their own way of adding entities without troubles, as if creating array of data with different functions and data would be pain in ass
 	*/
-	static inline HandleManager<Entity> m_EntityHandleMan = *(HandleManager<Entity>*)(shared::base + 0x17E9A60);
+	static inline Hw::HandleManage<Entity> m_EntityHandleMan = *(Hw::HandleManage<Entity>*)(shared::base + 0x17E9A60);
 
 	static inline EntitySystem::EntityCreationData* ms_aEntities = (EntitySystem::EntityCreationData*)(shared::base + 0x14A1D70); // max 791
 };

@@ -5,7 +5,7 @@
 class Entity;
 struct EntitySystem;
 
-class EntityHandle : public sHandle<Entity>
+class EntityHandle : public Hw::HandledWork<int, -1>
 {
 public:
 

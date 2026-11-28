@@ -562,7 +562,7 @@ public:
 			return 1;
 		}
 
-		int insertChildNode(tClass *pChildNode, tClass *pTargetSibling = nullptr)
+		int insertChildNode(tClass *pChildNode, _In_opt_ tClass *pTargetSibling = nullptr)
 		{
 			if (pChildNode->m_pParent)
 			{
@@ -2384,7 +2384,7 @@ public:
 	}
 
 	// adds a new entity and returns its handle, or 0 if the list is full
-	int add(tC *value)
+	int add(tType *value)
 	{
 		cSectionLock lock(&m_CriticalSection);
 
@@ -2515,9 +2515,9 @@ public:
 	~cHierarchyNode() { MAKE_CALL(shared::base + 0x9D6D60, void(__thiscall*)(cHierarchyNode *), this); } 
 
 	// checks if this node is equal to the other node
-	int isEqual(const cHierarchyNode& other) const { MAKE_CALL(shared::base + 0x9D6D70, int(__thiscall*)(const cHierarchyNode *, const cHierarchyNode&), this, other); }
+	int isEqual(const cHierarchyNode& other) const { return MAKE_CALL(shared::base + 0x9D6D70, int(__thiscall*)(const cHierarchyNode *, const cHierarchyNode&), this, other); }
 	// checks if this node contains the other node in its hierarchy
-	int contains(const cHierarchyNode& other) const { MAKE_CALL(shared::base + 0x9D6D80, int(__thiscall*)(const cHierarchyNode *, const cHierarchyNode&), this, other); } // coulda woulda used a real comparison operation, rather than rely on calling
+	int contains(const cHierarchyNode& other) const { return MAKE_CALL(shared::base + 0x9D6D80, int(__thiscall*)(const cHierarchyNode *, const cHierarchyNode&), this, other); } // coulda woulda used a real comparison operation, rather than rely on calling
 };
 
 class Hw::cPrimHeap
